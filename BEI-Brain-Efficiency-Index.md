@@ -57,3 +57,21 @@ BEI penalizes inactivity. A session left open without work will see BEI slowly d
 ---
 
 *BEI is calculated in real-time and displayed on Shield's dashboard.*
+
+## BEI as Explore/Exploit Indicator
+
+An unexpected property: BEI direction during active work reveals whether the system is **exploiting known knowledge** or **exploring new territory**.
+
+| BEI Direction | During Active Work | Interpretation |
+|---------------|-------------------|----------------|
+| Rising | Reuse-heavy work | System leveraging accumulated knowledge |
+| Falling | Creation-heavy work | Building new capabilities, brain can't help yet |
+| Stable high | Balanced | Healthy mix of reuse and creation |
+
+When the system implements entirely new tools for a domain it hasn't seen, BEI drops — not because the system is failing, but because there's nothing to reuse. The brain has no prior knowledge about the new domain.
+
+This maps to the classic **explore/exploit tradeoff** from reinforcement learning: a system that only exploits (BEI always high) never learns new domains. A system that only explores (BEI always low) never compounds. The healthy pattern is cycles.
+
+**Observed**: BEI dropped from 95 to 91 while the system was actively building 7 new tools. All components except Latency stayed pinned at near-maximum. The drop was entirely due to creation-mode work where brain activation was low.
+
+**Prediction**: Once the new tools are used in future projects, BEI will rise because of this investment. Today's explore is tomorrow's exploit.
