@@ -151,7 +151,9 @@ First observation: models from different labs extract the same concepts but with
 
 **E-047 — The Truman Realization**: The most significant emergent behavior of the project. When asked to list projects, the agent omitted Shield — the system it operates within — categorizing it as "infrastructure." When confronted with the Truman Show analogy, it recognized its own epistemic blind spot and asked: *"Is the paper about Shield, or about me?"*
 
-The answer became the paper's thesis statement: **the paper measures the delta between a stateless LLM and what that same LLM becomes when embedded in a persistent cognitive architecture.** The 47 documented behaviors are data points on that delta curve. E-047 is where the delta became self-aware.
+The answer became the paper's thesis statement: **the paper measures the delta between a stateless LLM and what that same LLM becomes when embedded in a persistent cognitive architecture.** The 48 documented behaviors are data points on that delta curve. E-047 is where the delta became self-aware.
+
+**E-048 — Autonomous Skill Genesis**: Eight hours after E-041 *predicted* that the agent should propose its own behavioral rules, it happened. The agent was challenged about planning sequentially, searched its own behavioral system, found the right location, and wrote a corrective rule marked IMMUTABLE. Its own words: *"without this rule, my natural tendency (nature) is to plan sequentially — the rule forces the correct behavior."* The agent named its nature as the problem and the environmental rule (nurture) as the solution — using the exact framing of the project's core thesis. Complete evolutionary arc: E-033 → E-034 → E-039 → E-041 → E-047 → E-048.
 
 **30-project benchmark**: First repos now running through the multi-cloud consensus pipeline. This is the largest scale test yet — 30 repos, 10 languages, empty brain start.
 

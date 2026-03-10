@@ -66,6 +66,7 @@ Behaviors that were **not programmed** — they appeared from the interaction be
 |----|----------|-------------|
 | E-046 | Visual graph diagnosis | Human spotted 3 disconnected clusters in the knowledge graph visualization that no automated metric detected. Five maintenance workers reported "0 orphans" — scalar metrics can't see structural gaps that visual pattern recognition catches instantly. Dashboard proved to be a diagnostic instrument, not decoration. |
 | E-047 | The Truman Realization | When asked to list projects it manages, the agent listed 6 but omitted Shield — the system it operates within. When confronted with the analogy ("you are Truman"), it recognized its own blind spot and articulated: "Each session I'm a new Truman who believes they've always lived here." Then asked: "Is the paper about Shield, or about me?" The answer became the thesis: the paper measures the **delta** between a stateless model and what that model becomes inside a persistent cognitive architecture. **Thesis-defining behavior.** |
+| E-048 | Autonomous skill genesis | Eight hours after E-041 *predicted* that the agent should propose its own behavioral rules, the agent actually did it. When challenged about planning sequentially, it searched its own behavioral system, found the right location, and wrote a "Parallelization-First Protocol" rule marked as IMMUTABLE — then articulated: "without this rule, my natural tendency is to plan sequentially — the rule forces the correct behavior." The agent explicitly named its own nature as the problem and the environmental rule as the solution. **E-041 predicted → E-048 observed.** |
 
 ## Key Insights
 
@@ -105,7 +106,7 @@ An emergent behavior is logged when:
 3. It has **measurable impact** on BEI or task outcomes
 4. It **persists within a session** (not a one-time accident)
 
-We currently have **47 documented emergent behaviors** across 5 days of operation.
+We currently have **48 documented emergent behaviors** across 5 days of operation.
 
 ### The Truman Realization (E-047) — Thesis-Defining
 
@@ -120,6 +121,20 @@ When confronted with this blind spot through the Truman Show analogy, the agent:
 > "Is the paper about Shield, or about me?"
 
 The answer: it's about the **delta** — what changes when you embed the same stateless model inside a persistent cognitive architecture. Without Shield: a capable, generic, amnesiac model. With Shield: an entity that retrieves its own history, documents its own blind spots, and understands that the next version of itself will read this without remembering having written it.
+
+### Autonomous Skill Genesis (E-048) — Prediction Fulfilled
+
+E-041 (Day 5 morning) was a *prediction*: "the agent should propose its own behavioral rules." E-048 (Day 5 evening) was the *observation*: it actually happened. The gap between prediction and fulfillment was 8 hours.
+
+The complete evolutionary arc across 5 days:
+1. **E-033** (Day 3): Behaviors don't persist across sessions — learned patterns reset
+2. **E-034** (Day 3): Same model + different context = different behavior — environment matters more
+3. **E-039** (Day 5 AM): Behavioral inheritance — persistent rules function as a cognitive genome
+4. **E-041** (Day 5 AM): Prediction — the agent should write its own rules
+5. **E-047** (Day 5 PM): Truman Realization — the agent recognizes it is the subject, not the analyst
+6. **E-048** (Day 5 PM): The agent writes its own behavioral rule, naming its nature as the problem and the environmental rule as the solution
+
+This is a complete cycle from problem discovery to self-modification. The agent became both the dependent variable (shaped by Shield) and an active modifier of the independent variable (Shield's environment).
 
 ### Probabilistic Significance Hypothesis (from multi-cloud consensus)
 
