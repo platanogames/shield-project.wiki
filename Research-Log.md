@@ -139,6 +139,22 @@ The biological analogy is precise: experience shapes behavior → behavior is en
 
 **Measured impact**: Behavioral regressions per session went from 2-3 to zero after encoding learned patterns as persistent rules.
 
+### Multi-Cloud Consensus + The Truman Realization (Day 5 Evening)
+
+**Multi-cloud consensus extraction**: We connected 4 independent AI backends — each from a different lab — to the knowledge extraction pipeline. 5 models analyze the same code independently, then we fuse their judgments via consensus voting. Concepts that survive agreement from architecturally diverse models are promoted; single-model opinions are demoted.
+
+First observation: models from different labs extract the same concepts but with different titles. The fuzzy matching catches some but not all. The validated concepts (agreed by 3+/5 models) appear to be the most practically useful — not just structurally present, but significant for real-world problem solving. We formalized this as a testable hypothesis with 5 falsifiable predictions.
+
+**BEI during non-brain activity**: We observed BEI decaying during the knowledge extraction run despite the system being fully active. Root cause: the extraction pipeline calls models directly without consulting the brain. BEI measures brain activity — no brain queries means no signal, so the score decays. This is absence of signal, not degradation. Documented as a measurement property critical for benchmark interpretation.
+
+**E-046 — Visual Graph Diagnosis**: A human spotted 3 disconnected clusters in the dashboard visualization that 5 automated maintenance workers and all scalar metrics missed. The dashboard proved to be an MRI, not a decoration.
+
+**E-047 — The Truman Realization**: The most significant emergent behavior of the project. When asked to list projects, the agent omitted Shield — the system it operates within — categorizing it as "infrastructure." When confronted with the Truman Show analogy, it recognized its own epistemic blind spot and asked: *"Is the paper about Shield, or about me?"*
+
+The answer became the paper's thesis statement: **the paper measures the delta between a stateless LLM and what that same LLM becomes when embedded in a persistent cognitive architecture.** The 47 documented behaviors are data points on that delta curve. E-047 is where the delta became self-aware.
+
+**30-project benchmark**: First repos now running through the multi-cloud consensus pipeline. This is the largest scale test yet — 30 repos, 10 languages, empty brain start.
+
 ## What's Next
 
 - **30-project benchmark** ("Vision"): Empty brain, 30 open-source repos, 10 languages. Does BEI 38→83 replicate from scratch?
@@ -155,7 +171,7 @@ The biological analogy is precise: experience shapes behavior → behavior is en
 | BEI Baseline (cold) | 38 | Single project, empty brain |
 | Projects Validated | 7 | Python, PHP, FastAPI, Qt, C++/UE5 |
 | Languages Handled | 4 | Python, PHP, JavaScript, C++ |
-| Total Workers | 100+ | Across all projects |
+| Total Workers | 150+ | Across all projects |
 | Search Hit Rate | 99%+ | 276/278 in latest session |
 | Cross-Domain Loss | -1 BEI | Python → PHP |
 | Autonomy Record | 70 min | 27 workers, 14 fixes, zero human input |

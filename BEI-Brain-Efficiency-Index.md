@@ -150,6 +150,7 @@ Key decisions:
 - **The 120s window threshold is fixed.** Not yet adaptive to different work styles.
 - **Sample size**: 7 projects over 5 days. The 30-project benchmark will stress-test at 900+ nodes.
 - **Dimensions are session-relative.** BEI 80 in a 2-project brain vs a 200-project brain are not directly comparable.
+- **BEI decays during non-brain activity.** When the system is active but not consulting the brain (e.g., during knowledge extraction where models are called directly), BEI decreases. This is absence of signal, not degradation — like a heart rate monitor showing low BPM during sleep. Critical for benchmark interpretation: a BEI dip during extraction phases should not be read as system regression.
 
 ---
 
