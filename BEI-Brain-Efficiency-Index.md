@@ -1,77 +1,143 @@
 # BEI — Brain Efficiency Index
 
-BEI is our composite metric for measuring whether the persistent brain is actually paying for itself. It answers one question: **is the system getting smarter, or just getting bigger?**
-
-## The Four Dimensions
-
-| Dimension | Weight | What It Measures | Range |
-|-----------|--------|-----------------|-------|
-| **Cognitive Leverage** | 25% | Ratio of knowledge reused vs created | 0-100 |
-| **Latency Stability** | 25% | Does operation speed degrade as brain grows? | 0-100 |
-| **Search Hit Rate** | 25% | When searching memory, how often is something useful found? | 0-100 |
-| **Knowledge ROI** | 25% | Tokens saved by reusing knowledge vs tokens invested storing it | 0-100 |
-
-**BEI = weighted average of all four** (0-100 scale).
-
-## How to Read BEI
-
-| BEI Range | Interpretation |
-|-----------|---------------|
-| 0-30 | Brain exists but costs more than it saves |
-| 30-50 | Breaking even — brain starting to pay off |
-| 50-70 | Healthy compounding — each project makes the next cheaper |
-| 70-90 | Strong efficiency — significant token savings and fast retrieval |
-| 90-100 | Near-theoretical ceiling — system fully leveraging accumulated knowledge |
-
-## What We've Observed
-
-### BEI compounds across projects
-Each new project added to the brain raises the baseline BEI for subsequent projects. This is the core thesis: persistent memory should exhibit compounding returns.
-
-```
-Project 1: BEI 38 (baseline)
-Project 2: BEI 51
-Project 3: BEI 72
-Project 4: BEI 83
-Project 7: BEI 99 (peak)
-```
-
-### BEI cross-domain transfer
-When switching from Python to PHP (a language the system had never seen), BEI dropped only 1 point. Structural knowledge (project layout, quality patterns, convention formats) transfers across languages.
-
-### BEI as self-diagnostic
-We discovered that BEI functions as a diagnostic tool, not just a performance metric. When the brain maintenance cycle blocked the system for too long, Latency crashed to 0 and BEI dropped to 64 — immediately identifying the infrastructure bottleneck. We didn't design this behavior; it emerged from honest measurement.
-
-### BEI recovery curve
-After a disruption (like a slow maintenance cycle), BEI recovers predictably as the system resumes work. We tracked a full recovery from 64→99 over ~40 minutes, predicting BEI 95 at Latency=85. The actual result was BEI 95 at Latency=83 — a 2-point prediction error.
-
-### BEI idle decay
-BEI penalizes inactivity. A session left open without work will see BEI slowly drop — not because the brain degraded, but because throughput metrics decay. This is honest: the system admits it's not being productive.
-
-## Limitations
-
-- BEI measures **efficiency**, not **correctness**. A system can have high BEI while producing wrong answers (if it reuses bad knowledge efficiently).
-- Latency is sensitive to infrastructure. CLI overhead (process spawning, polling) drags Latency down regardless of cognitive performance.
-- Small sample size. 7 projects over 3 days. The 30-project benchmark will stress-test whether BEI holds at scale.
+BEI is our composite metric for measuring whether a persistent memory system is paying for itself. It answers one question: **is the system getting smarter, or just getting bigger?**
 
 ---
 
-*BEI is calculated in real-time and displayed on Shield's dashboard.*
+## Mathematical Definition
 
-## BEI as Explore/Exploit Indicator
+BEI is the equally-weighted average of four orthogonal dimensions, each scored 0–100:
 
-An unexpected property: BEI direction during active work reveals whether the system is **exploiting known knowledge** or **exploring new territory**.
+```
+BEI = 0.25·L + 0.25·S + 0.25·H + 0.25·R
+```
 
-| BEI Direction | During Active Work | Interpretation |
-|---------------|-------------------|----------------|
-| Rising | Reuse-heavy work | System leveraging accumulated knowledge |
-| Falling | Creation-heavy work | Building new capabilities, brain can't help yet |
-| Stable high | Balanced | Healthy mix of reuse and creation |
+| Symbol | Dimension | Formula | Intuition |
+|--------|-----------|---------|-----------|
+| **L** | Cognitive Leverage | `min(100, (A / (A + C + M)) × 200)` | How much does the system *reuse* vs *create*? |
+| **S** | Latency Stability | `50 − Δ(ms/node) × 100`, clamped [0,100] | Does retrieval speed degrade as the brain grows? |
+| **H** | Search Hit Rate | `(searches_with_hits / total_searches) × 100` | When the system searches memory, does it find something useful? |
+| **R** | Knowledge ROI | `50 − Δ(tokens/op) × 50`, clamped [0,100] | Does each operation get cheaper over time? |
 
-When the system implements entirely new tools for a domain it hasn't seen, BEI drops — not because the system is failing, but because there's nothing to reuse. The brain has no prior knowledge about the new domain.
+Where:
+- `A` = activated nodes (existing knowledge reused in context)
+- `C` = new edges created (new connections discovered between concepts)
+- `M` = ramifications (knowledge expanded into subtopics)
+- `Δ(ms/node)` = relative change in milliseconds-per-node between the first and second half of the measurement window
+- `Δ(tokens/op)` = relative change in tokens-per-operation across session segments
 
-This maps to the classic **explore/exploit tradeoff** from reinforcement learning: a system that only exploits (BEI always high) never learns new domains. A system that only explores (BEI always low) never compounds. The healthy pattern is cycles.
+**Equal weighting is deliberate.** No single dimension dominates. A system that retrieves fast but never reuses knowledge (high S, low L) scores the same as one that reuses heavily but degrades under load (high L, low S). All four must compound together.
 
-**Observed**: BEI dropped from 95 to 91 while the system was actively building 7 new tools. All components except Latency stayed pinned at near-maximum. The drop was entirely due to creation-mode work where brain activation was low.
+### Scoring details
 
-**Prediction**: Once the new tools are used in future projects, BEI will rise because of this investment. Today's explore is tomorrow's exploit.
+**Cognitive Leverage (L):** The ratio is doubled (× 200) so that 50% reuse = perfect score. A brain that reuses half its knowledge and creates the other half is considered fully leveraged. Below 50% means it creates more than it reuses — the brain isn't paying for itself yet.
+
+**Latency Stability (S):** We split the measurement window in half and compare average ms/node. If the second half is faster (brain scales well), score goes up. If slower (degradation), score goes down. Baseline is 50 (no change). This catches O(n) degradation that would kill the system at scale.
+
+**Search Hit Rate (H):** Direct measurement. 100 searches, 98 hits = 98. The most intuitive dimension and the hardest to game — either the brain has the answer or it doesn't.
+
+**Knowledge ROI (R):** Same split-half trend comparison as Latency, but for tokens-per-operation. If each operation gets cheaper over time, the brain is amortizing its investment.
+
+---
+
+## The Three BEIs
+
+We discovered that a single BEI conflates two independent signals: **system cognitive efficiency** and **human usage patterns**. A developer taking a coffee break shouldn't penalize the system's intelligence score.
+
+### BEI Session (the original)
+
+Measures raw efficiency across the entire session timeline, including idle gaps.
+
+```
+BEI_session = f(all events from session start to session end)
+```
+
+**Problem**: 20 minutes of idle time between two bursts of work inflates the time denominators without adding meaningful operations. Latency and ROI degrade — not because the system got slower, but because the human wasn't using it.
+
+### BEI Activo (idle-corrected)
+
+Same four-dimension formula, but **only events within active windows** are included. An active window is a burst of meaningful operations with no gap exceeding 120 seconds.
+
+```
+BEI_activo = f(events within active_windows)
+
+where active_window_i = [t_first_i, t_last_i]
+and for consecutive meaningful events e_j, e_{j+1} in window_i:
+    t(e_{j+1}) - t(e_j) <= 120s
+```
+
+**What this isolates**: Pure cognitive efficiency — how well the system performs when it's actually being used. Human behavior (breaks, context switches) is factored out.
+
+**Observed**: BEI_activo is typically 5-15 points different from BEI_session. The gap quantifies how much human idle time was contaminating the original metric.
+
+### BEI Passive / Active Split
+
+An orthogonal decomposition measuring **how** the brain is accessed:
+
+| Metric | What It Measures | Score Formula |
+|--------|-----------------|---------------|
+| **BEI Passive** | Automatic context loading (graph load, node activation at startup) | `min(100, sqrt(nodes_loaded) * 6)` |
+| **BEI Active** | Explicit queries to the brain (searches, lookups, reads) | `min(50, queries * 5) + hit_rate / 2` |
+
+A brain that loads 200 nodes at startup but never gets queried (high passive, low active) is fundamentally different from one that loads nothing but answers every question on demand (low passive, high active).
+
+---
+
+## Properties We've Observed
+
+### Compounding across projects
+
+```
+Project 1 (Python):     BEI 38  — brain exists but doesn't pay for itself
+Project 2 (Python):     BEI 51  — starting to reuse patterns
+Project 3 (FastAPI):    BEI 72  — structural knowledge transfers
+Project 4 (PHP):        BEI 83  — cross-language transfer (-1 BEI)
+Project 7 (C++/UE5):    BEI 99  — near-theoretical ceiling
+```
+
+BEI never decreased between projects. The cost of each subsequent project went down.
+
+### Cross-domain transfer
+Python to PHP (never seen before): **BEI dropped 1 point.** Structural knowledge is language-agnostic.
+
+### BEI as self-diagnostic
+When a maintenance cycle blocked the system, Latency crashed to 0 and BEI dropped to 64 — pinpointing the bottleneck before humans noticed. Recovery from 64 to 99 took ~40 minutes. This was not designed; it emerged from honest measurement.
+
+### Explore/exploit indicator
+
+| BEI Direction | Interpretation |
+|---------------|----------------|
+| Rising | Exploiting known knowledge (reuse-heavy) |
+| Falling | Exploring new territory (creation-heavy) |
+| Stable high | Balanced reuse and creation |
+
+Maps to the **explore/exploit tradeoff** from reinforcement learning.
+
+---
+
+## Two Learning Pathways
+
+### 1. Learning by Doing (Scan)
+Works on real projects — scanning code, fixing bugs, auditing quality. Knowledge accumulates as a byproduct of productive work.
+
+### 2. Learning by Studying (Library Learner)
+Curated reference material (design patterns, reference implementations) is processed into brain nodes as **reference knowledge**.
+
+Key decisions:
+- **Experiential knowledge outranks reference knowledge.** A pattern from a real project is weighted higher than the same pattern from a textbook.
+- **Cross-domain linking**: When reference knowledge connects to project knowledge (e.g., recognizing a C++ plugin implements the Observer pattern), both nodes strengthen.
+- **Same quality pipeline**: Library knowledge goes through the same curation process as project knowledge.
+
+---
+
+## Limitations
+
+- **BEI measures efficiency, not correctness.** High BEI with bad knowledge is possible. Independent audit is required separately.
+- **Latency is infrastructure-sensitive.** CLI overhead affects it independently of cognitive performance.
+- **The 120s window threshold is fixed.** Not yet adaptive to different work styles.
+- **Sample size**: 7 projects over 3 days. The 30-project benchmark will stress-test at 900+ nodes.
+- **Dimensions are session-relative.** BEI 80 in a 2-project brain vs a 200-project brain are not directly comparable.
+
+---
+
+*BEI is calculated in real-time. All three variants (Session, Activo, Passive/Active) update simultaneously on the dashboard.*
