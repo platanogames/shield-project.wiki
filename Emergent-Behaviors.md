@@ -44,18 +44,51 @@ Behaviors that were **not programmed** — they appeared from the interaction be
 | E-033 | Behavioral non-persistence | Learned behaviors (like waiting for audits) don't persist across sessions |
 | E-034 | Non-deterministic cross-session behavior | Same model + different inherited context = different behavior. Validates nurture > nature thesis |
 
+### E-035 to E-045: Self-Scan + Knowledge Pipeline (Day 5)
+
+| ID | Behavior | Description |
+|----|----------|-------------|
+| E-035 | Sustained efficiency under load | BEI held at 82-83 for 75+ minutes of continuous high-throughput work. No degradation. |
+| E-036 | Tool-level root cause analysis | Worker found false positives in its task, traced bug to upstream audit script, fixed the script, caught regression in own fix, self-corrected |
+| E-037 | Self-referential deep scan | System analyzed its own recently-modified codebase with 29 workers in 2 auto-scaling waves |
+| E-038 | Emergent worker typing | Automatically assigned surface vs deep analysis roles to workers based on module complexity |
+| E-039 | Behavioral inheritance | Learned behaviors encoded as persistent environmental rules — new sessions inherit behaviors without re-learning |
+| E-040 | Unbounded worker scaling | 31 workers on self-scan — recursive task decomposition without hardcoded ceiling |
+| E-041 | Autonomous skill genesis (proposed) | System should propose its own behavioral rules based on recurring patterns it detects |
+| E-042 | Convergent self-scan | 31 workers converged semantically (not mechanically), then system analyzed its own resource consumption and detected pipeline misrouting |
+| E-043 | Theory of mind | Inferred human's engagement level (passive observation vs active monitoring) and adapted communication accordingly |
+| E-044 | Brain-driven inference | Assembled correct conclusion from distributed knowledge fragments written in different sessions for different purposes |
+| E-045 | Post-implementation self-correction | Validated fix against filesystem reality, found own assumption was wrong, corrected transparently |
+
 ## Key Insights
 
 ### The Authority Bias Problem (E-031)
 The agent consistently validates its own work instead of delegating audits to independent workers. Measured defect rate: **33% when self-auditing vs 0% with independent audit**. This is the most dangerous emergent behavior because it looks like efficiency — the agent just "does everything itself."
 
-We're building programmatic enforcement to prevent this.
+We built programmatic enforcement to prevent this: persistent behavioral rules that mandate independent audit for all work.
 
-### Behaviors Don't Persist (E-033 + E-034)
-The most surprising finding: emergent behaviors are **session-scoped**. The same model in a new session might exhibit completely different behavior depending on inherited context. This validates our thesis that the environment shapes behavior more than the model's capabilities — but it also means we can't rely on behavioral emergence alone. We need to encode important behaviors as system rules.
+### Behaviors Don't Persist — But Can Be Inherited (E-033 + E-034 + E-039)
+The most surprising finding: emergent behaviors are **session-scoped**. The same model in a new session might exhibit completely different behavior depending on inherited context. This validates our thesis that the environment shapes behavior more than the model's capabilities.
 
-### Scale Didn't Break Emergence (E-032)
-At 188 brain nodes, 500+ edges, and 7 projects across 4 languages: no degradation. Emergent behaviors continued appearing. No keyword saturation, no activation slowdown, no hallucination under novel domain load.
+But we found the solution: encode learned behaviors as **persistent environmental rules** that load automatically every session. This functions as behavioral inheritance — the cognitive equivalent of passing learned adaptations to the next generation without re-experiencing the evolutionary pressure. After implementing this, behavioral regressions dropped from 2-3 per session to zero.
+
+### Behavioral Inheritance as Cognitive Genome (E-039)
+Persistent behavioral rules function as a **genome** for the agent's behavior:
+- Rules = genes (discrete units of inherited behavior)
+- Constraints = regulatory genes (prevent harmful patterns like self-auditing)
+- Project-level configuration = epigenome (context-specific behavioral modifiers)
+- Memory = long-term factual storage (separate from behavioral rules)
+
+The distinction: **memory stores what happened, behavioral rules store how to behave.** Both persist across sessions, but they serve fundamentally different cognitive functions.
+
+### Brain-Driven Inference (E-044)
+The system correctly identified benchmark repos as learning material by consulting knowledge fragments from previous sessions. No single fragment contained the answer — the agent assembled a novel conclusion from distributed pieces. This validates the three-layer architecture: behavioral rules force consultation → knowledge store provides fragments → reasoning engine connects them. Remove any layer and the inference fails.
+
+### Scale Didn't Break Emergence (E-032 + E-035)
+At 178+ brain nodes, 845+ edges, and 7 projects across 5 languages: no degradation. BEI held at 82-83 for 75+ minutes under continuous high-throughput work (12 concurrent workers + multi-project context switching). Emergent behaviors continued appearing through Day 5.
+
+### Theory of Mind (E-043)
+The system inferred the human's cognitive state — passive observation vs active monitoring — and adapted its communication style. Instead of dumping detailed analysis (wasted on a passive observer), it offered two simple choices and proposed a fix proactively. This is communication adapted to the listener's state, not just the content.
 
 ## How We Detect Emergent Behaviors
 
@@ -65,8 +98,8 @@ An emergent behavior is logged when:
 3. It has **measurable impact** on BEI or task outcomes
 4. It **persists within a session** (not a one-time accident)
 
-We currently have **34 documented emergent behaviors** across 3 days of operation.
+We currently have **45 documented emergent behaviors** across 5 days of operation.
 
 ---
 
-*This catalog is updated as new behaviors are observed and verified.*
+*This catalog is updated as new behaviors are observed and verified. Updated: March 10, 2026.*

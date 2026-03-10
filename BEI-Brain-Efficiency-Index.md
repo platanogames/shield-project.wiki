@@ -97,11 +97,24 @@ Project 7 (C++/UE5):    BEI 99  — near-theoretical ceiling
 
 BEI never decreased between projects. The cost of each subsequent project went down.
 
+### BEI Component Analysis at Peak (99)
+
+| Component | Score | Meaning |
+|-----------|-------|---------|
+| Cognitive Leverage | 97 | Brain reuses almost all activated knowledge |
+| Latency Stability | 100 | Zero degradation as brain grows |
+| Search Hit Rate | 99 | 276/278 queries returned useful results |
+| Knowledge ROI | 100 | Maximum return on token investment |
+
+The single missing point: 2 search misses out of 278 (race conditions during initial scan, not architectural). A perfect 100 would require zero misses across all sessions.
+
+**Key insight**: At BEI 99, all cognitive components are at or near maximum. The only historical drag was infrastructure speed (blocking operations, CLI overhead). The "brain" works — the "body" was slow. This is a maturity signal: the system graduated from "learning to learn" to "optimizing execution."
+
 ### Cross-domain transfer
 Python to PHP (never seen before): **BEI dropped 1 point.** Structural knowledge is language-agnostic.
 
 ### BEI as self-diagnostic
-When a maintenance cycle blocked the system, Latency crashed to 0 and BEI dropped to 64 — pinpointing the bottleneck before humans noticed. Recovery from 64 to 99 took ~40 minutes. This was not designed; it emerged from honest measurement.
+When a maintenance cycle blocked the system, Latency crashed to 0 and BEI dropped to 64 — pinpointing the bottleneck before humans noticed. Recovery from 64 to 99 took ~35 minutes. This was not designed; it emerged from honest measurement.
 
 ### Explore/exploit indicator
 
@@ -135,9 +148,9 @@ Key decisions:
 - **BEI measures efficiency, not correctness.** High BEI with bad knowledge is possible. Independent audit is required separately.
 - **Latency is infrastructure-sensitive.** CLI overhead affects it independently of cognitive performance.
 - **The 120s window threshold is fixed.** Not yet adaptive to different work styles.
-- **Sample size**: 7 projects over 3 days. The 30-project benchmark will stress-test at 900+ nodes.
+- **Sample size**: 7 projects over 5 days. The 30-project benchmark will stress-test at 900+ nodes.
 - **Dimensions are session-relative.** BEI 80 in a 2-project brain vs a 200-project brain are not directly comparable.
 
 ---
 
-*BEI is calculated in real-time. All three variants (Session, Activo, Passive/Active) update simultaneously on the dashboard.*
+*BEI is calculated in real-time. All three variants (Session, Activo, Passive/Active) update simultaneously on the dashboard. Updated: March 10, 2026.*

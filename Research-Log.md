@@ -101,11 +101,49 @@ We had predicted that BEI 95 would correspond to Latency ~85. It happened at Lat
 
 ---
 
+## Day 4-5 — March 9-10, 2026
+
+### Library Learning Pipeline (Day 5)
+
+We built a second learning path for the brain. Instead of learning only from projects it actively works on, Shield can now **study open-source code libraries** and extract reusable knowledge.
+
+The pipeline has 6 phases: structural code analysis (deterministic, zero tokens) → concept extraction (multiple independent models) → multi-model consensus → quality scoring → falsification testing → brain integration.
+
+**Key design decision**: Multiple independent models extract concepts separately, then we compare. Concepts that survive consensus from diverse models are more reliable than any single model's judgment. This is inspired by peer review in science — knowledge validated by consensus, not authority.
+
+First test: 9 files, 35 concepts extracted, 30 brain nodes created. Quality: 6.5/10 (target 8.5). The extraction works; the post-processing needs tuning.
+
+We also built a **poison test** — a falsification protocol that tries to disprove extracted concepts before they become permanent knowledge. If a concept can't survive scrutiny, it doesn't enter the brain.
+
+### Self-Scan: Shield Analyzes Itself (Day 5)
+
+After adding ~1700 lines of new code, we pointed Shield at its own codebase. What happened:
+
+- **31 workers** launched autonomously in 2 waves (surface scan → deep analysis)
+- The system escalated depth automatically — simple modules got 30-second surface checks, complex modules got 5+ minute deep analysis
+- It correctly identified benchmark repos as learning material (not audit targets) by consulting its own accumulated knowledge — nobody told it what those repos were for
+- It calculated the scaling cost of the misrouted pipeline (3.9M tokens if continued to all repos) and flagged it
+
+This produced 9 new emergent behaviors (E-037 to E-045), including:
+- **Behavioral inheritance** (E-039): Learned behaviors encoded as permanent environmental rules function like an inherited behavioral genome — new sessions inherit behaviors without re-learning
+- **Brain-driven inference** (E-044): The system assembled a correct conclusion from distributed knowledge fragments that were never designed to be read together
+- **Theory of mind** (E-043): The system inferred the human's engagement level and adapted its communication style accordingly
+
+### Behavioral Inheritance Discovery
+
+Perhaps the most significant finding of Day 5: the system's behavioral rules (persistent instructions loaded every session) function as a form of **cognitive inheritance**.
+
+Early sessions showed behavioral regressions — the agent would learn efficient patterns (like trusting the notification system) and then forget them in the next session. When we encoded these patterns as permanent environmental rules, regressions dropped to zero.
+
+The biological analogy is precise: experience shapes behavior → behavior is encoded in the environment (not the model's weights) → new sessions inherit the encoded behavior without re-experiencing the pressure that created it. This is environmental conditioning, not training.
+
+**Measured impact**: Behavioral regressions per session went from 2-3 to zero after encoding learned patterns as persistent rules.
+
 ## What's Next
 
 - **30-project benchmark** ("Vision"): Empty brain, 30 open-source repos, 10 languages. Does BEI 38→83 replicate from scratch?
 - **Multi-model comparison**: Same architecture, swap the core model. Does the environment matter more than the model?
-- **Direct API migration**: Current system runs through CLI tools, adding 23-30% overhead. Direct API calls would push BEI ceiling higher.
+- **Paper**: Empirical evidence for the thesis that environmental conditioning shapes agent behavior more than model capabilities.
 
 ---
 
@@ -125,4 +163,4 @@ We had predicted that BEI 95 would correspond to Latency ~85. It happened at Lat
 
 ---
 
-*Updated: March 9, 2026*
+*Updated: March 10, 2026*
