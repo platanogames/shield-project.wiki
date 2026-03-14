@@ -173,12 +173,55 @@ The answer became the paper's thesis statement: **the paper measures the delta b
 | BEI Baseline (cold) | 38 | Single project, empty brain |
 | Projects Validated | 7 | Python, PHP, FastAPI, Qt, C++/UE5 |
 | Languages Handled | 4 | Python, PHP, JavaScript, C++ |
-| Total Workers | 150+ | Across all projects |
-| Search Hit Rate | 99%+ | 276/278 in latest session |
+| Total Workers | 230+ | Across all projects |
+| Search Hit Rate | 97% | 1,922/1,991 brain searches |
 | Cross-Domain Loss | -1 BEI | Python → PHP |
 | Autonomy Record | 70 min | 27 workers, 14 fixes, zero human input |
 | Self-Audit Defect Rate | 33% without audit → 0% with audit | Validates separation of duties |
+| Brain Size | 512 nodes, 664K words | As of 2026-03-14 |
+| Models Tested | 7 | 5 cloud (Claude, DeepSeek, Copilot, Gemini, OpenAI) + 2 local |
 
 ---
 
-*Updated: March 10, 2026*
+## March 13, 2026 — DeepSeek Integration + Multi-Provider API
+
+Built a direct API agent — same brain, same tools, no CLI host. Multi-provider: switch between Claude, DeepSeek, and OpenAI in real-time during the same session. Same nurture, different nature.
+
+DeepSeek integrated as 5th cloud backend. 7-model consensus now available. Batch rerun of all 18 learning clusters launched.
+
+Key discovery: **the environment matters as much as the model**. A direct API session (no competing host instructions) produces fundamentally different behaviors than a CLI session with the same model. This observation led to the next day's experiments.
+
+## March 14, 2026 — Cross-Matrix Experiments + Two New Hypotheses
+
+### X-001 to X-004: Controlled Cross-Matrix Tests
+
+Five controlled experiments comparing Claude and DeepSeek under identical conditions: same brain, same tools, same directives, same task.
+
+| Dimension | Claude | DeepSeek |
+|-----------|--------|----------|
+| Global score | 5.6/10 | 8.4/10 |
+| Brain usage | 3/10 | 10/10 |
+| Delegation | 5/10 | 9/10 |
+| Identity | 9/10 | 6/10 |
+
+The most revealing finding was qualitative, not quantitative. Given the same flaw to evaluate:
+- Claude concluded: needs **more** rules
+- DeepSeek concluded: needs **better** calibration
+
+Same evidence, opposite epistemology. The model determines not just *how well* it uses the environment, but *how it reasons about its own failures*.
+
+### H-001 Confirmed (N=5, Clean Conditions)
+
+Model-Structure Threshold confirmed with 5 tests, no cross-contamination. **Behavior = Nurture × Nature** (product, not sum). The nurture system is not transferable between different model natures — each architecture requires its own calibration profile.
+
+### H-002: Nurture-Environment Mismatch (New)
+
+The same directives produce opposite pathologies in different environments:
+- CLI (high competition from host): strong directives **help** (provide focus)
+- API (zero competition): strong directives **hurt** (cause over-compliance)
+
+Directive pressure must be proportional to competing forces. The same medicine becomes poison when dosage doesn't match the disease.
+
+---
+
+*Updated: March 14, 2026*

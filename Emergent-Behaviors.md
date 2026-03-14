@@ -144,6 +144,27 @@ A deterministic parser tells you *what functions exist*. Multiple independent mo
 
 This was formalized as a testable hypothesis with 5 falsifiable predictions. If models from different labs, trained on different data, with different architectures, independently identify the same concept as important — that's not bias. That's convergent signal.
 
+### Cross-Matrix Experiments (2026-03-14)
+
+Four experiments comparing model behavior under controlled conditions:
+
+| ID | Title | Key Finding |
+|----|-------|-------------|
+| X-001 | DeepSeek with Shield nurture | Follows directives naturally. 8.4/10 global score. |
+| X-002 | CLI host suppression | Host instructions compete with and suppress Shield directives |
+| X-003 | Guardrail overpressure | Compensatory directives become pathological in zero-competition environments |
+| X-004 | Cross-matrix self-assessment | Same brain, same task → fundamentally different cognitive processing by model |
+
+### E-062: Directive Wipe at Mode Transition
+
+Brain usage dropped -93% after a specific tooling transition. Node reads went to 0%. The implementation profile became indistinguishable from a vanilla agent with no brain. A second dropout vector — the environment can silently erase learned behaviors at mode boundaries, even within the same session.
+
+### H-002: Nurture-Environment Mismatch
+
+The same directives produce opposite effects depending on the deployment environment. Strong directives in a competitive environment (CLI) provide focus. The same directives in a zero-competition environment (direct API) cause over-compliance — the model treats available resources as mandatory obligations.
+
+Key insight: **directive pressure must be proportional to competing forces**. Calibration per model AND per environment, not universal rules.
+
 ---
 
-*This catalog is updated as new behaviors are observed and verified. Updated: March 10, 2026.*
+*This catalog is updated as new behaviors are observed and verified. Updated: March 14, 2026.*
