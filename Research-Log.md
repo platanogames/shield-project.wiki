@@ -178,7 +178,7 @@ The answer became the paper's thesis statement: **the paper measures the delta b
 | Cross-Domain Loss | -1 BEI | Python → PHP |
 | Autonomy Record | 70 min | 27 workers, 14 fixes, zero human input |
 | Self-Audit Defect Rate | 33% without audit → 0% with audit | Validates separation of duties |
-| Brain Size | 512 nodes, 664K words | As of 2026-03-14 |
+| Brain Size | 512 nodes, 200K words | As of 2026-03-14 |
 | Models Tested | 7 | 5 cloud (Claude, DeepSeek, Copilot, Gemini, OpenAI) + 2 local |
 
 ---
