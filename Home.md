@@ -14,7 +14,7 @@ Welcome to the Shield research wiki. This documents our exploration of persisten
 
 Shield is an experimental system where LLM agents accumulate knowledge across sessions and projects. The brain grows with every interaction. We measure everything with BEI.
 
-**Current status**: Day 9 -- 7 projects validated, BEI 3.0 = 95, 512 brain nodes, 62 emergent behaviors + 2 hypotheses (H-001 confirmed N=5, H-002 new) + 4 cross-matrix experiments, 7-model consensus (5 cloud + 2 local), multi-provider API agent operational.
+**Current status**: Day 10 -- 7 projects validated, 1,184 brain nodes / 5,606 edges, 67+ emergent behaviors + 2 confirmed hypotheses (H-001 N=5, H-002 confirmed with code evidence) + 4 cross-matrix experiments. 7-model consensus (5 cloud + 2 local) with DeepSeek as 5th cloud backend. Forge toolkit: 14 tools + 30 scaffolds for autonomous classification and knowledge management. Investigation Cluster live (error-driven learning from worker outputs). Spatial Traceability Test: 10-day audit, 0 errors found. BEI evolved from composite score (v3 peak: 95) to raw activation counter -- the composite saturated at 97-100 and lost diagnostic value. Multi-provider API agent operational.
 
 ---
 
