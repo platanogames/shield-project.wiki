@@ -1,189 +1,128 @@
-# BEI -- Brain Efficiency Index
+# Measurement Evolution: From BEI to Trend-Based Metrics
 
-BEI is our composite metric for measuring whether a persistent memory system is paying for itself. It answers one question: **is the system getting smarter, or just getting bigger?**
+## The Story
+
+BEI (Brain Efficiency Index) was Shield's first attempt at measuring brain health. It went through 3 versions, 3 self-contamination bugs, peak at 95, saturation at 97-100, and finally retirement — not because the formulas were wrong (they were fixed), but because **the fundamental approach was flawed**.
+
+This page documents why BEI was retired and what replaced it. The full BEI formulas and history are preserved at the bottom as archaeological record.
 
 ---
 
-## Mathematical Definition
+## Why BEI Was Retired
 
-BEI is the equally-weighted average of four orthogonal dimensions, each scored 0-100:
+Shield was not designed to be faster. It was designed to be **more efficient and more reliable**. These are fundamentally different things:
+
+| Goal | What it means | How to measure |
+|------|--------------|----------------|
+| **Faster** | Less wall-clock time per task | Stopwatch. Trivial. |
+| **More efficient** | Less WASTED work per correct result | Ratio of useful-to-total effort. Hard. |
+| **More reliable** | Fewer errors, fewer repeated mistakes | Error rate over time. Requires longitudinal data. |
+
+Speed is a side effect of efficiency, not the goal. A system that's fast but wrong is worse than one that's slow but correct.
+
+### Flaw 1: Punishing Selective Activation
+
+Shield's brain was designed as a **selective activation system** — like a human brain, it activates only the relevant zones for the current task. If you're working on a web project, Unreal Engine knowledge SHOULD NOT activate. That's the feature, not a bug.
+
+BEI treated low activation percentage as poor performance. But with 1,184 nodes across 7 projects and 5 languages, a single user working on one project will only ever activate a small fraction.
+
+**Measuring coverage percentage is like measuring what fraction of a library you read today. Low is normal. Low is GOOD if you read the right books.**
+
+### Flaw 2: The Token Savings Illusion
+
+BEI reported "~2.2M tokens saved" as a headline. Technically true for the expensive model, but intellectually dishonest — workers (Codex, DeepSeek, Ollama) spend millions of tokens that were never counted. The system doesn't spend fewer tokens; it **redistributes** from expensive to cheap. The real optimization is **cost per correct decision**, not total tokens.
+
+### Flaw 3: Scores Compress Signal
+
+A gauge showing "95" provides zero actionable information. BEI Active saturated at 97-100 — a metric that's always perfect is useless. Scores compress signal into a number that loses all the interesting information.
+
+---
+
+## The Self-Contamination History
+
+Before reaching the fundamental conclusion, we found 3 bugs — each revealing the next:
+
+| Bug | What contaminated | Mechanism | Impact |
+|-----|-------------------|-----------|--------|
+| 8.1 (Idle Observer) | Human coffee breaks | Time windows interpreted silence as degradation | -15 pts |
+| 8.2 (Self-Measuring Dashboard) | Dashboard polling | System designed to DISPLAY BEI generated 90% of the data that COMPUTES BEI | -13 pts |
+| 8.7 (Streetlight Effect) | Invisible operations | 2,032 zero-token queries didn't count as "reuse" — metric punished what it should reward | -20 pts |
+
+After fixing all three, BEI reached 95-97 and **saturated** — revealing that the problem wasn't the bugs, but the concept.
+
+> *We built it, found it wrong three times, fixed it three times, and then realized the fundamental approach was flawed. That's not failure — that's the scientific process working correctly.*
+
+---
+
+## What Replaces BEI: 6 Trend-Based Metrics
+
+The new metrics produce **trends that tell the truth**, not a single score.
+
+### Key Design Principle: Investment vs Return
+
+- **Investment** (non-negotiable cost): Learning, Curing, Truth validation, Investigation. These are **capital** — like buying the car.
+- **Return** (where investment pays off): Operational queries, decisions, error avoidance. **If our theory is correct, each session costs LESS for the same task type.**
+
+### The 6 Metrics
+
+| # | Metric | Signal |
+|---|--------|--------|
+| 1 | **Queries-per-task** (killer metric) | ↓ = learning. → = storing. ↑ = degrading. |
+| 2 | **Activation precision** | precision = correct / total activations (NOT coverage) |
+| 3 | **Forge adoption** | forge_tasks / eligible_tasks |
+| 4 | **Error non-recurrence** | Target: 0% repeated investigations |
+| 5 | **Cost per correct decision** | ALL tokens / correct decisions |
+| 6 | **Library anchor coverage** | % of brain validated against ground truth |
+
+No scores. No gauges. No "95/100". Just trends that tell the truth.
+
+### What BEI Got Right (Preserved)
+
+| From BEI | New form | Why valuable |
+|----------|----------|-------------|
+| Hit rate (97%) | Alarm (< 90% = something broke) | Health signal |
+| Forge ops count | Forge adoption rate | Measures use, not existence |
+| Token economy | Cost per correct decision | Honest — all tokens |
+| BEI trend graph | Queries-per-task trend | Same concept, better metric |
+
+---
+
+## Truth Firewall: The Last Missing Piece
+
+The brain is an **accumulator** (can contain errors). The Library is the **source of truth** (verified). The Truth Firewall periodically crosses brain against Library to detect contradictions. The Poison Test is the TEST of the Firewall, not the Firewall itself. Priority: after Library Learner stabilizes.
+
+---
+
+## Archaeological Record: BEI Formulas (retired)
+
+<details>
+<summary>BEI v3 Composite Formula (historical reference)</summary>
 
 ```
 BEI = 0.25*L + 0.25*S + 0.25*H + 0.25*R
 ```
 
-| Symbol | Dimension | Formula | Intuition |
-|--------|-----------|---------|-----------|
-| **L** | Cognitive Leverage | `min(100, (A / (A + C + M)) * 200)` | How much does the system *reuse* vs *create*? |
-| **S** | Latency Stability | `50 - delta(ms/node) * 100`, clamped [0,100] | Does retrieval speed degrade as the brain grows? |
-| **H** | Search Hit Rate | `(searches_with_hits / total_searches) * 100` | When the system searches memory, does it find something useful? |
-| **R** | Knowledge ROI | `50 - delta(tokens/op) * 50`, clamped [0,100] | Does each operation get cheaper over time? |
+| Symbol | Dimension | Formula |
+|--------|-----------|---------|
+| **L** | Cognitive Leverage | `min(100, (all_brain_access_ops / total_ops) * 200)` |
+| **S** | Latency Stability | `50 - delta(ms/node) * 100`, clamped [0,100] |
+| **H** | Search Hit Rate | `(searches_with_hits / total_searches) * 100` |
+| **R** | Knowledge ROI | `50 - delta(tokens/op) * 50`, clamped [0,100] |
 
-Where:
-- `A` = activated nodes (existing knowledge reused in context)
-- `C` = new edges created (new connections discovered between concepts)
-- `M` = ramifications (knowledge expanded into subtopics)
-- `delta(ms/node)` = relative change in milliseconds-per-node between the first and second half of the measurement window
-- `delta(tokens/op)` = relative change in tokens-per-operation across session segments
+BEI v3 peak: **95** (sustained). BEI Active: **97-100** (saturated — why it was retired).
 
-**Equal weighting is deliberate.** No single dimension dominates. A system that retrieves fast but never reuses knowledge (high S, low L) scores the same as one that reuses heavily but degrades under load (high L, low S). All four must compound together.
+### BEI Progression (historical)
+```
+Project 1 (Python):     BEI 38
+Project 2 (Python):     BEI 51
+Project 3 (FastAPI):    BEI 72
+Project 4 (PHP):        BEI 83
+Project 7 (C++/UE5):    BEI 99  (transient)
+```
 
-### Scoring details
-
-**Cognitive Leverage (L):** The ratio is doubled (* 200) so that 50% reuse = perfect score. A brain that reuses half its knowledge and creates the other half is considered fully leveraged. Below 50% means it creates more than it reuses -- the brain is not paying for itself yet.
-
-**Latency Stability (S):** We split the measurement window in half and compare average ms/node. If the second half is faster (brain scales well), score goes up. If slower (degradation), score goes down. Baseline is 50 (no change). This catches O(n) degradation that would kill the system at scale.
-
-**Search Hit Rate (H):** Direct measurement. 100 searches, 98 hits = 98. The most intuitive dimension and the hardest to game -- either the brain has the answer or it does not.
-
-**Knowledge ROI (R):** Same split-half trend comparison as Latency, but for tokens-per-operation. If each operation gets cheaper over time, the brain is amortizing its investment.
+BEI never decreased between projects. This growth curve remains valid — the formula captured the trend correctly during growth, even though it failed at steady state.
+</details>
 
 ---
 
-## The Three BEIs
-
-We discovered that a single BEI conflates two independent signals: **system cognitive efficiency** and **human usage patterns**. A developer taking a coffee break should not penalize the system intelligence score.
-
-### BEI Session (the original)
-
-Measures raw efficiency across the entire session timeline, including idle gaps.
-
-```
-BEI_session = f(all events from session start to session end)
-```
-
-**Problem**: 20 minutes of idle time between two bursts of work inflates the time denominators without adding meaningful operations. Latency and ROI degrade -- not because the system got slower, but because the human was not using it.
-
-### BEI Activo (idle-corrected)
-
-Same four-dimension formula, but **only events within active windows** are included. An active window is a burst of meaningful operations with no gap exceeding 120 seconds.
-
-```
-BEI_activo = f(events within active_windows)
-
-where active_window_i = [t_first_i, t_last_i]
-and for consecutive meaningful events e_j, e_{j+1} in window_i:
-    t(e_{j+1}) - t(e_j) <= 120s
-```
-
-**What this isolates**: Pure cognitive efficiency -- how well the system performs when it is actually being used. Human behavior (breaks, context switches) is factored out.
-
-**Observed**: BEI_activo is typically 5-15 points different from BEI_session. The gap quantifies how much human idle time was contaminating the original metric.
-
-### BEI Passive / Active Split
-
-An orthogonal decomposition measuring **how** the brain is accessed:
-
-| Metric | What It Measures | Score Formula |
-|--------|-----------------|---------------|
-| **BEI Passive** | Automatic context loading (graph load, node activation at startup) | `min(100, sqrt(nodes_loaded) * 6)` |
-| **BEI Active** | Explicit queries to the brain (searches, lookups, reads) | `min(50, queries * 5) + hit_rate / 2` |
-
-A brain that loads 200 nodes at startup but never gets queried (high passive, low active) is fundamentally different from one that loads nothing but answers every question on demand (low passive, high active).
-
----
-
-## BEI Evolution: From Composite Score to Raw Activation Counter
-
-### The Saturation Problem
-
-BEI v3 composite score peaked at **95** (sustained). BEI Active routinely saturated at **97-100** during normal operation. When a metric is always near its ceiling, it loses diagnostic value -- it can no longer distinguish between "good" and "great" sessions, or detect subtle regressions.
-
-The saturation happened because the brain reached a maturity point where:
-- Search hit rate was consistently 97%+
-- Latency stability was consistently 100 (no degradation)
-- Cognitive leverage was consistently 95+ (heavy reuse)
-
-All four dimensions converged near their maxima simultaneously. The composite formula worked perfectly during the growth phase (BEI 38 to 95) but became uninformative at steady state.
-
-### The Raw Activation Counter
-
-BEI evolved to a **raw activation counter**: the total number of brain + forge activation events per daemon session. This is an incrementing number with no ceiling and no normalization.
-
-Properties:
-- **No saturation**: The counter never maxes out. A session with 500 activations is distinguishable from one with 5,000.
-- **Session-scoped**: Resets at session boundaries. Each session starts at 0.
-- **Diagnostic**: A sudden drop in activation count signals a behavioral dropout (like E-062) more clearly than a composite score that was already at 97.
-- **Not normalized to 0-100**: This is deliberately a raw count, not a score. It measures activity volume, not efficiency ratio.
-
-### What This Means for the Research
-
-The composite BEI (v3) remains valid for the growth phase narrative: how does a brain go from empty (38) to productive (95)? That curve is the core research result.
-
-The raw counter is the operational metric going forward: it answers "is the agent actually using its brain this session?" with a number that scales indefinitely. The composite score answered that question with "yes, 97" for every session -- which is the same as not answering it.
-
----
-
-## Properties We Have Observed
-
-### Compounding across projects
-
-```
-Project 1 (Python):     BEI 38  -- brain exists but does not pay for itself
-Project 2 (Python):     BEI 51  -- starting to reuse patterns
-Project 3 (FastAPI):    BEI 72  -- structural knowledge transfers
-Project 4 (PHP):        BEI 83  -- cross-language transfer (-1 BEI)
-Project 7 (C++/UE5):    BEI 99  -- near-theoretical ceiling
-```
-
-BEI never decreased between projects. The cost of each subsequent project went down.
-
-### BEI Component Analysis at Peak (99)
-
-| Component | Score | Meaning |
-|-----------|-------|---------|
-| Cognitive Leverage | 97 | Brain reuses almost all activated knowledge |
-| Latency Stability | 100 | Zero degradation as brain grows |
-| Search Hit Rate | 99 | 276/278 queries returned useful results |
-| Knowledge ROI | 100 | Maximum return on token investment |
-
-The single missing point: 2 search misses out of 278 (race conditions during initial scan, not architectural). A perfect 100 would require zero misses across all sessions.
-
-**Key insight**: At BEI 99, all cognitive components are at or near maximum. The only historical drag was infrastructure speed (blocking operations, CLI overhead). The "brain" works -- the "body" was slow. This is a maturity signal: the system graduated from "learning to learn" to "optimizing execution."
-
-### Cross-domain transfer
-Python to PHP (never seen before): **BEI dropped 1 point.** Structural knowledge is language-agnostic.
-
-### BEI as self-diagnostic
-When a maintenance cycle blocked the system, Latency crashed to 0 and BEI dropped to 64 -- pinpointing the bottleneck before humans noticed. Recovery from 64 to 99 took ~35 minutes. This was not designed; it emerged from honest measurement.
-
-### Explore/exploit indicator
-
-| BEI Direction | Interpretation |
-|---------------|----------------|
-| Rising | Exploiting known knowledge (reuse-heavy) |
-| Falling | Exploring new territory (creation-heavy) |
-| Stable high | Balanced reuse and creation |
-
-Maps to the **explore/exploit tradeoff** from reinforcement learning.
-
----
-
-## Two Learning Pathways
-
-### 1. Learning by Doing (Scan)
-Works on real projects -- scanning code, fixing bugs, auditing quality. Knowledge accumulates as a byproduct of productive work.
-
-### 2. Learning by Studying (Library Learner)
-Curated reference material (design patterns, reference implementations) is processed into brain nodes as **reference knowledge**.
-
-Key decisions:
-- **Experiential knowledge outranks reference knowledge.** A pattern from a real project is weighted higher than the same pattern from a textbook.
-- **Cross-domain linking**: When reference knowledge connects to project knowledge (e.g., recognizing a C++ plugin implements the Observer pattern), both nodes strengthen.
-- **Same quality pipeline**: Library knowledge goes through the same curation process as project knowledge.
-
----
-
-## Limitations
-
-- **BEI composite measures efficiency, not correctness.** High BEI with bad knowledge is possible. Independent audit is required separately.
-- **Latency is infrastructure-sensitive.** CLI overhead affects it independently of cognitive performance.
-- **The 120s window threshold is fixed.** Not yet adaptive to different work styles.
-- **Sample size**: 7 projects over 10 days. The 30-project benchmark will stress-test at 900+ nodes.
-- **Dimensions are session-relative.** BEI 80 in a 2-project brain vs a 200-project brain are not directly comparable.
-- **BEI decays during non-brain activity.** When the system is active but not consulting the brain (e.g., during knowledge extraction where models are called directly), BEI decreases. This is absence of signal, not degradation -- like a heart rate monitor showing low BPM during sleep. Critical for benchmark interpretation: a BEI dip during extraction phases should not be read as system regression.
-- **Composite BEI saturated at scale.** At 1,184 nodes and 5,606 edges, the composite formula consistently produces scores of 95-100 -- informative during growth, uninformative at steady state. The raw activation counter addresses this limitation.
-
----
-
-*BEI composite is calculated in real-time during growth phases. The raw activation counter is the operational metric at steady state. Both are visible on the dashboard. Updated: March 15, 2026.*
+*BEI composite formally retired 2026-03-15. Replaced by 6 trend-based metrics. Updated: March 15, 2026.*
