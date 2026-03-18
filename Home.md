@@ -1,4 +1,4 @@
-![Brain](../assets/brain-explorer-2411-nodes.png)
+![Brain](assets/brain-explorer-2411-nodes.png)
 
 # Shield — Autonomous Software Analysis System
 
@@ -28,6 +28,16 @@ This research began on March 6, 2026. The numbers below reflect 13 days of auton
 
 The brain grew from 32 nodes (Day 1) to 2,427 nodes (Day 11) without manual curation. Every node was created by autonomous daemons.
 
+### Knowledge Extent
+
+| Dimension | Value |
+|-----------|-------|
+| Accumulated knowledge | **638,425 words** |
+| Surface area (searchable concepts) | **74.0M** (136.7x amplification from source) |
+| Library coverage | **50.1%** of brain sourced from curated library clusters |
+
+![Brain growth over 11 days — S-curve from 32 to 2,427 nodes](assets/fig-brain-growth.png)
+
 ---
 
 ## Wiki Pages
@@ -46,6 +56,8 @@ The brain grew from 32 nodes (Day 1) to 2,427 nodes (Day 11) without manual cura
 
 ## Quick Context
 
+![Dashboard v2 — real-time subsystem metrics, 2,411 nodes](assets/dashboard-v2-2411-nodes.png)
+
 **The thesis in one sentence:** The same LLM, with different accumulated environmental structure, produces different behavior. Not from retraining — from what it has access to and what it has learned to consult.
 
 **Evidence:**
@@ -55,6 +67,10 @@ The brain grew from 32 nodes (Day 1) to 2,427 nodes (Day 11) without manual cura
 - **H-002** (confirmed with source code): Same directives cause opposite pathologies in different environments. Same model stops in 1-3 calls in one environment, loops for 22+ calls in another. Difference: hardcoded stop directives in the host CLI.
 
 **The cost architecture:** 18,778 brain searches at exactly 0 API tokens (local TF-IDF index). The expensive coordinator model does less than 1% of total work. Python infrastructure handles ~40%, subscription-tier workers handle ~50%.
+
+![Inverted cost pyramid — expensive model does <1% of work](assets/fig-cost-pyramid.png)
+
+![Knowledge distribution — Library 57%, Errors 17%, Investigations 13%](assets/fig-knowledge-distribution.png)
 
 **Why 29% of the brain is error-driven:** The system captures its own failures as searchable, cross-referenced knowledge nodes. Each node contains: problem, solution, file, line, severity, and confidence. The system learns from what it gets wrong, not just what it gets right.
 

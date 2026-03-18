@@ -38,6 +38,10 @@ took exactly one week.
 
 ## The Question BEI Was Trying to Answer
 
+![Brain growth over 11 days — S-curve showing the three phases BEI was designed to track](assets/fig-brain-growth.png)
+
+*The brain BEI was meant to monitor: 32 nodes (Day 1) to 2,427 (Day 13). The measurement system had to evolve alongside it.*
+
 A persistent brain that accumulates knowledge across sessions could, in principle, make
 an LLM agent faster, cheaper, and less error-prone. But it could equally accumulate
 garbage and make it worse. Without measurement, there is no way to tell.
@@ -252,6 +256,10 @@ comparison (same tasks, agent with brain vs agent without brain, token counts co
 is required for rigorous attribution. The denominator excludes worker tokens, which
 are counted separately (see §BEI Deprecation for why this matters).
 
+![Zero-token search — 18,778 brain queries served without inference](assets/fig-search-zero-tokens.png)
+
+*18,778 brain searches across 13 days. Every bar represents a query category. All at 0 tokens — the measurement that made BEI ROI calculations tractable.*
+
 ### 8.4 — The Inverted Cost Pyramid
 
 Shield inverts the normal LLM cost structure:
@@ -439,7 +447,7 @@ it observes. Each fix reveals the next layer.
 
 ## BEI v3: The Virus Enables Measurement (2026-03-15)
 
-![BEI Dashboard](../assets/bei-3.0-dashboard.png)
+![BEI Dashboard](assets/bei-3.0-dashboard.png)
 
 ### The False Premise in BEI v2
 
@@ -578,7 +586,7 @@ with obligatory investment cost.
 The BEI composite score was removed on 2026-03-16 and replaced with six independent
 directional metrics. Each metric has a value and a direction (↑ ↓ →).
 
-![Session Efficiency](../assets/session-efficiency-panel.png)
+![Session Efficiency](assets/session-efficiency-panel.png)
 
 ### The Six Metrics
 

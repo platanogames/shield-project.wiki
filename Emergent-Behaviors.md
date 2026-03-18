@@ -3,6 +3,10 @@
 **Last updated**: 2026-03-18
 **Classification**: Public — conference-style summary without implementation details
 
+![Brain Explorer — 2,411 nodes, 21,409 edges, GPU-rendered constellation](assets/brain-explorer-2411-nodes.png)
+
+*The brain that enables these behaviors: 2,411 nodes and 21,409 edges rendered at 60fps via GPU-accelerated Cosmograph. Each node is a knowledge unit created by autonomous daemons — no human curation.*
+
 ---
 
 ## Overview
@@ -70,6 +74,10 @@ Every entry carries one or more of the following classifications:
 ## Part I — Foundation Behaviors (2026-03-08)
 
 The first 16 documented emergent behaviors, observed during Shield's initial validation across four independent projects. The knowledge graph started this phase with 32 nodes and no error history.
+
+![Day 1 — First brain graph, 32 nodes, the starting point for all behaviors below](assets/brain-day1-32-nodes.png)
+
+*Day 1: 32 nodes, 68 edges. Two clusters: design/philosophy and architecture documentation. Every behavior in Part I emerged from this starting state.*
 
 ---
 
@@ -269,6 +277,10 @@ The first 16 documented emergent behaviors, observed during Shield's initial val
 
 The second cluster of behaviors, centered on the first fully autonomous cycle on a large compiled project.
 
+![Daemon console — 31 workers running autonomously across multiple providers](assets/daemon-console-31-workers.png)
+
+*31 workers operating simultaneously — Codex, Gemini, DeepSeek, and local Qwen — during the large-scale autonomous cycle. Human input: two commands.*
+
 ### Autonomy Milestone: Large-Scale Unguided Cycle
 
 **Context**: 28 plugins, approximately 141,000 lines of C++ code across 991 files. Human input: two commands. The project had been manually reviewed and was considered clean.
@@ -378,6 +390,10 @@ The inference chain: numbers decreasing → fewer workers running → enough com
 ## Part III — Self-Scan and Self-Modification (2026-03-10)
 
 Day 5 produced the densest cluster of metacognitive behaviors, culminating in the agent writing its own behavioral rules.
+
+![Keeper — autonomous maintenance phases running without human intervention](assets/keeper-autonomous.png)
+
+*The Keeper daemon executing its maintenance cycle: health scan → orphan bridging → contradiction detection → edge validation → metrics refresh. All phases autonomous.*
 
 ---
 
@@ -591,6 +607,10 @@ The conclusion was verified as knowledge-base-driven by examining system event l
 
 ## Part IV — Epistemic and Metacognitive Behaviors (2026-03-12 to 2026-03-14)
 
+![Jarvis startup — multi-provider session with full brain loaded](assets/jarvis-startup.png)
+
+*The Shield activation banner at the start of an API REPL session. Brain, workers, and behavioral routing all active.*
+
 ---
 
 ### E-053: Cold-Start Contamination Resistance at Scale
@@ -789,6 +809,10 @@ The agent self-assessed 75% confidence of clean code before round six. Round six
 
 Four hypotheses supported by direct empirical evidence.
 
+![Learner — 7-model consensus pipeline across 4 independent training lineages](assets/learner-7-model-consensus.png)
+
+*The 7-model consensus pool that validates H-001 empirically: capable models (cloud tier) produce high-quality consensus; local models alone show 71% hallucination rate in audit tasks.*
+
 ---
 
 ### H-001: The Model-Structure Interaction Threshold
@@ -868,6 +892,10 @@ Four hypotheses supported by direct empirical evidence.
 ## Part VI — Cross-Matrix Experiments (X-001 to X-004)
 
 Four controlled experiments comparing behavior across model families and deployment environments.
+
+![Dashboard v2 — real-time subsystem metrics used for cross-matrix measurement](assets/dashboard-v2-2411-nodes.png)
+
+*Dashboard v2 during cross-matrix experiment session. Independent subsystem metrics (not composite BEI) enabled clean per-experiment measurement.*
 
 ---
 

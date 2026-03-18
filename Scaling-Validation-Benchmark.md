@@ -24,7 +24,7 @@ This page documents the empirical validation methodology, scaling results, and b
 
 Shield has been exercised across 14 projects in 8 languages. Each project represents a complete onboarding cycle: directory scan → worker analysis → brain node creation → Keeper audit → cross-project transfer test. The "Quality" score is the consensus output from post-session multi-worker audit (scale 1–10).
 
-![Knowledge growth across 13 days of operation](../assets/fig-brain-growth.png)
+![Knowledge growth across 13 days of operation](assets/fig-brain-growth.png)
 
 *Brain nodes grew from 32 (Day 1) to 2,427 (Day 13) across 14 projects and 26 library clusters, with no regression event. Each inflection corresponds to a project onboarding or library cluster ingestion event.*
 
@@ -58,7 +58,7 @@ Zero false transfers were recorded in the E-053 cold-start contamination test (2
 
 ## 2. Cost Architecture — Inverted Pyramid
 
-![Inverted cost pyramid: expensive model does <1% of work](../assets/fig-cost-pyramid.png)
+![Inverted cost pyramid: expensive model does <1% of work](assets/fig-cost-pyramid.png)
 
 *The standard LLM cost pyramid is inverted in Shield. Exploration (broad search, parallel analysis) is handled by zero-cost brain queries and fixed-cost subscription workers. Judgment (final decisions, synthesis) uses the expensive model for <1% of total token spend.*
 
@@ -97,13 +97,17 @@ The ceiling is not an optimization target; it is an architectural property. The 
 
 Zero-token brain queries are possible because all knowledge is pre-indexed at write time. The Keeper daemon runs asynchronously between sessions and validates every node before it enters the active graph.
 
-![Brain search at 0 tokens: 2,756 queries served without inference](../assets/fig-search-zero-tokens.png)
+![Brain search at 0 tokens: 2,756 queries served without inference](assets/fig-search-zero-tokens.png)
 
 *Each bar represents a brain query category. All 18,778 brain operations across 13 days ran at zero inference cost. The search index is maintained by the Keeper daemon and does not require a running model.*
 
 ---
 
 ## 3. Spatial Traceability Test
+
+![System integration flow — Graphviz architectural diagram](assets/fig-integration-flow.png)
+
+*Full system integration flow: Scanner → Workers → Keeper → Brain → Search → Agent. The Spatial Traceability Test validates that the rightmost node (Agent) can reconstruct the entire left side using only the Brain node.*
 
 **Date**: 2026-03-15
 **Brain state at test time**: 1,179 nodes, 5,558 edges, 4,474 keywords indexed
@@ -264,6 +268,10 @@ The activation code (heapq priority queue) and context ramification logic are pr
 ---
 
 ## 6. External Validation
+
+![System contribution matrix — which subsystems contributed to each validated result](assets/fig-system-contribution-dark.png)
+
+*Contribution matrix: rows are validated projects, columns are Shield subsystems (brain, workers, keeper, forensic, learner). Each cell marks participation. External validation (Zhang, SWE-CI, Diep) maps to the same subsystem columns.*
 
 ### 6.1 Zhang 2026 — Theoretical Convergence
 

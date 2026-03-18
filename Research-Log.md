@@ -32,7 +32,7 @@ Shield was built in public, with every session logged, every worker tracked, and
 | Library clusters | 26 |
 | Emergent behaviors documented | 62 |
 
-![Brain Explorer — 2,411 nodes, 21,409 edges, GPU-rendered constellation](../assets/brain-explorer-2411-nodes.png)
+![Brain Explorer — 2,411 nodes, 21,409 edges, GPU-rendered constellation](assets/brain-explorer-2411-nodes.png)
 
 ---
 
@@ -47,7 +47,7 @@ Shield was built in public, with every session logged, every worker tracked, and
 | Design | 116 | 5% | Architectural decisions, hypotheses, experimental results |
 | Other | 48 | 2% | Patterns, directives, identity, conventions |
 
-![Knowledge distribution across brain categories](../assets/fig-knowledge-distribution.png)
+![Knowledge distribution across brain categories](assets/fig-knowledge-distribution.png)
 
 ---
 
@@ -55,7 +55,7 @@ Shield was built in public, with every session logged, every worker tracked, and
 
 Shield starts with its own architecture. 32 nodes, 68 edges. Two visible clusters: design/philosophy and architecture documentation, connected but structurally distinct.
 
-![Day 1 — First brain graph, 32 nodes](../assets/brain-day1-32-nodes.png)
+![Day 1 — First brain graph, 32 nodes](assets/brain-day1-32-nodes.png)
 
 The first project onboarded is Shield itself. Within hours, three more projects enter: DocsConverter (Python), PGX Docs Studio (FastAPI), and PlatanoGamesAcademy (WordPress/PHP). Each addition visibly changes the graph's shape.
 
@@ -63,7 +63,7 @@ The most striking event of Day 1: between 9:28 PM and 9:48 PM, the brain jumps f
 
 Day 1 ends with BEI at 72. The Brain Efficiency Index is Shield's first composite health metric — four dimensions combined into a 0-100 score. It will not survive Day 10.
 
-![Day 1 end — BEI 72, 102 nodes, 5 projects](../assets/brain-day1-bei-72.png)
+![Day 1 end — BEI 72, 102 nodes, 5 projects](assets/brain-day1-bei-72.png)
 
 **Day 1 numbers:**
 
@@ -86,7 +86,7 @@ The Library Learner pipeline activates for the first time. Abstract concepts beg
 
 The worker count grows to 30+ orchestrated in parallel. Codex and DeepSeek handle audit and code analysis. Each worker card shows role, provider, duration, and output lines.
 
-![Jarvis startup — multi-provider session](../assets/jarvis-startup.png)
+![Jarvis startup — multi-provider session](assets/jarvis-startup.png)
 
 **Days 2–3 numbers:**
 
@@ -110,7 +110,7 @@ The Investigation Cluster is designed: a dedicated brain region for worker-drive
 
 **63 workers launched in a single session. 44 bugs fixed.**
 
-![Workers — autonomous operation](../assets/daemon-console-31-workers.png)
+![Workers — autonomous operation](assets/daemon-console-31-workers.png)
 
 ---
 
@@ -120,13 +120,13 @@ At approximately 700 nodes, the CPU-based visualization hits its practical limit
 
 This is not a failure — it is a measurement. The force-graph served well from Day 1. The transition to GPU-accelerated rendering (Cosmograph) is scheduled.
 
-![Day 6 — Brain at ~700 nodes, force-graph at its limit](../assets/brain-day6-700-nodes.png)
+![Day 6 — Brain at ~700 nodes, force-graph at its limit](assets/brain-day6-700-nodes.png)
 
 Library cluster filtering becomes the main navigation tool. Each of the 26 library clusters can be isolated. The learner pipeline has produced enough nodes that library knowledge now dominates the graph.
 
 The Library Learner reaches v0.4: DeepSeek API integrated as a fifth cloud backend. Seven models now vote on every concept. Only consensus-validated knowledge enters the brain.
 
-![Learner — 7-model consensus pipeline](../assets/learner-7-model-consensus.png)
+![Learner — 7-model consensus pipeline](assets/learner-7-model-consensus.png)
 
 **Day 6 numbers:**
 
@@ -149,7 +149,7 @@ The largest single-day growth. Three things happen simultaneously:
 
 The result: **821 → ~1,026 nodes in one day**. The graph develops a new structural feature — a white/gray region on the right. This is the Investigation Cluster. Its nodes have no project color because they represent cross-cutting error patterns, not project-specific knowledge.
 
-![Day 7 — Investigation Cluster visible, 866 nodes](../assets/brain-day7-investigation-cluster.png)
+![Day 7 — Investigation Cluster visible, 866 nodes](assets/brain-day7-investigation-cluster.png)
 
 **The three-brain structure becomes visible for the first time:**
 - Left mass: Project knowledge (colored by project)
@@ -184,13 +184,13 @@ Result: **0 orphan nodes** (was 13). **0 dangling edges**. **0 contradictions un
 
 The orphan bridge rule is discovered empirically: connecting orphans to each other creates isolated mini-clusters. Each orphan must bridge to at least one node in the main connected component. The keeper now enforces this automatically.
 
-![Keeper — autonomous maintenance phases](../assets/keeper-autonomous.png)
+![Keeper — autonomous maintenance phases](assets/keeper-autonomous.png)
 
 The Jarvis API REPL is built: streaming output, rich markdown rendering, multi-provider routing (Anthropic/DeepSeek/OpenAI), toolbar with live status. The system can now operate through a terminal REPL as an alternative to Claude Code CLI.
 
 **Commits per day at peak: ~45.**
 
-![Commits per day across 13 days](../assets/fig-commits-per-day.png)
+![Commits per day across 13 days](assets/fig-commits-per-day.png)
 
 ---
 
@@ -220,7 +220,7 @@ BEI is replaced by decomposed subsystem metrics:
 
 Each metric is independently actionable. The full BEI calibration history (8 rounds, all documented with evidence) is preserved.
 
-![Session Efficiency Panel — decomposed metrics replacing BEI](../assets/session-efficiency-panel.png)
+![Session Efficiency Panel — decomposed metrics replacing BEI](assets/session-efficiency-panel.png)
 
 ---
 
@@ -232,17 +232,17 @@ Cosmograph replaces the CPU force-graph. 2,411 nodes and 21,409 edges render as 
 
 Features: interactive search with real-time highlight, crossfilter histograms (degree, confidence, date), timeline with growth animation playback, detail panels on selection, relation type filtering.
 
-![Brain Explorer — 2,411 nodes, GPU constellation](../assets/brain-explorer-2411-nodes.png)
+![Brain Explorer — 2,411 nodes, GPU constellation](assets/brain-explorer-2411-nodes.png)
 
 ### Dashboard v2
 
 Complete redesign: left sidebar navigation, card-based layout, real-time status feeds. The composite BEI widget is gone. Each subsystem has its own panel with independent metrics.
 
-![Dashboard v2 — 2,411 nodes, sidebar navigation](../assets/dashboard-v2-2411-nodes.png)
+![Dashboard v2 — 2,411 nodes, sidebar navigation](assets/dashboard-v2-2411-nodes.png)
 
 ### Growth curve (11 days of brain data)
 
-![Brain growth over 11 days — S-curve](../assets/fig-brain-growth.png)
+![Brain growth over 11 days — S-curve](assets/fig-brain-growth.png)
 
 Three phases visible in the curve:
 - **Bootstrap (Days 1–5)**: Project onboarding drives growth. ~50 nodes/day.
@@ -284,7 +284,7 @@ Each library was processed by the 7-model consensus pipeline. A concept requires
 | 23-fiber | Go | 27 | Web framework |
 | nurture | Multi | 20 | AI behavioral patterns |
 
-![Library clusters — distribution by size](../assets/fig-library-clusters.png)
+![Library clusters — distribution by size](assets/fig-library-clusters.png)
 
 ---
 
@@ -308,7 +308,7 @@ Each library was processed by the 7-model consensus pipeline. A concept requires
 
 500+ workers launched across 13 days. Three tiers: subscription CLIs (Codex, Gemini, Copilot — zero marginal cost), API-based (DeepSeek, OpenAI — pay-per-use), and local (Qwen — zero cost, classification only).
 
-![Worker timeline — launches per day](../assets/fig-worker-timeline.png)
+![Worker timeline — launches per day](assets/fig-worker-timeline.png)
 
 Worker routing priority (derived from quality measurements):
 1. Codex (OpenAI CLI, 400K context)
@@ -324,7 +324,7 @@ Worker routing priority (derived from quality measurements):
 
 Every bug fixed during development was captured to the forensic index: problem, solution, file, line, severity, confidence, domain tags. The index is queryable at zero token cost — a lookup replaces a fresh investigation.
 
-![Forensic captures by severity](../assets/fig-forensic-severity.png)
+![Forensic captures by severity](assets/fig-forensic-severity.png)
 
 | Severity | Count | % |
 |----------|-------|---|
@@ -334,17 +334,17 @@ Every bug fixed during development was captured to the forensic index: problem, 
 
 Error-driven learning: the system's own failures become its training data. Each forensic capture feeds the brain. Recidivism — fixing the same bug twice — is detectable and measurable.
 
-![Error-driven learning cycle](../assets/fig-error-driven-learning.png)
+![Error-driven learning cycle](assets/fig-error-driven-learning.png)
 
 ---
 
 ## Brain Events (42,746 total)
 
-![Brain events by type](../assets/fig-brain-events-by-type.png)
+![Brain events by type](assets/fig-brain-events-by-type.png)
 
 The single largest event type: **search (18,778 events)**. Every search executes against a local index — zero tokens consumed, sub-50ms latency. The brain acts as a query cache that grows more valuable as it grows larger.
 
-![Zero-token search — search events vs. token cost](../assets/fig-search-zero-tokens.png)
+![Zero-token search — search events vs. token cost](assets/fig-search-zero-tokens.png)
 
 Across 13 days of active development, brain searches saved an estimated 2.2M tokens that would otherwise have required API calls. The index had 7,252 keywords at Day 13.
 
@@ -354,7 +354,7 @@ Across 13 days of active development, brain searches saved an estimated 2.2M tok
 
 The Keeper is an autonomous daemon that runs maintenance cycles without human intervention: health scans, orphan bridging, contradiction detection, edge validation, metrics refresh.
 
-![Keeper — autonomous cycles per day](../assets/fig-keeper-activity.png)
+![Keeper — autonomous cycles per day](assets/fig-keeper-activity.png)
 
 67 maintenance runs across the development period. The keeper reached its operational form on Day 8 when it ran a full cure cycle (13 orphans bridged, 0 contradictions unresolved) without any human direction.
 
@@ -362,7 +362,7 @@ The Keeper is an autonomous daemon that runs maintenance cycles without human in
 
 ## Cost Distribution
 
-![Cost pyramid — token distribution by model tier](../assets/fig-cost-pyramid.png)
+![Cost pyramid — token distribution by model tier](assets/fig-cost-pyramid.png)
 
 The cost structure inverted from what most AI systems produce:
 

@@ -11,7 +11,7 @@ equivalent of deliberate study — the way a surgeon reads anatomy before
 operating. Both knowledge types coexist in the same brain, but with different
 epistemological weights: experience always outranks theory.
 
-![Library clusters](../assets/fig-library-clusters.png)
+![Library clusters](assets/fig-library-clusters.png)
 
 *26 library clusters processed as of 2026-03-18, spanning 9 programming languages
 and 10,523 source files. Each bar represents the number of brain nodes produced
@@ -58,7 +58,7 @@ The process is sequential:
 The core mechanism that separates this pipeline from single-model extraction is
 **cross-model consensus across models from four independent training lineages**.
 
-![Consensus](../assets/learner-7-model-consensus.png)
+![Consensus](assets/learner-7-model-consensus.png)
 
 *The 7-model consensus pool. Each concept must be independently proposed by at
 least 2 models to survive. The four training lineages (OpenAI, Google, DeepSeek,
@@ -146,6 +146,10 @@ flagged for revalidation.
 ---
 
 ## Quality Progression
+
+![Knowledge distribution — Library 57%, Errors 17%, Investigations 13%, Projects 7%, Design 5%](assets/fig-knowledge-distribution.png)
+
+*Brain knowledge distribution at Day 13. Library nodes (57%) are the dominant category — the pipeline's output. Error nodes (17%) represent the second pathway: learning from failure.*
 
 The pipeline was developed iteratively. Each version introduced a measurable
 change to quality, tracked by auditor score on a 10-point scale.
@@ -284,6 +288,10 @@ describes them accurately.
 ---
 
 ## Revalidation: Recovery from Degraded Runs
+
+![Error-driven learning cycle — 29% of brain built from the system's own failures](assets/fig-error-driven-learning.png)
+
+*Error-driven learning: the second knowledge pathway alongside the library pipeline. 29% of all brain events are error-origin. Each forensic capture is indexed and searchable at zero token cost.*
 
 When cloud models are temporarily unavailable during a run (quota exhaustion,
 network failure), affected source chunks degrade to local-only consensus. The
