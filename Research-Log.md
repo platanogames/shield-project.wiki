@@ -1,412 +1,312 @@
 # Research Log
 
-> A day-by-day chronicle of building Shield — from 32 nodes to a self-sustaining cognitive system in 13 days.
+A day-by-day chronicle of the first two weeks of continuous operation. Each section records what happened, the approximate numbers, the dead ends, and the things that surprised us. Implementation details are intentionally omitted; the full evidence base is retained in the private research repository.
 
 ---
 
 ## Overview
 
-Shield was built in public, with every session logged, every worker tracked, and every metric recorded. This page documents what happened in order, with the numbers, the dead ends, and the things that surprised us.
+Everything that follows was built in public, with every session logged and every metric recorded. The log covers March 8–18, 2026 — the first thirteen days. Operation has continued past this window; later observations are summarized in **[Results](Results)** and **[Observed Behaviors](Observed-Behaviors)**.
 
-**Total development span**: 13 days (March 8–18, 2026)
-**Total commits**: 431
-**Brain at close**: 2,427 nodes · 21,460 edges
-**Workers launched**: 500+
-**Projects validated**: 14 across 8 programming languages
+| Span | 13 days (March 8–18, 2026) |
+|------|------|
+| Commits during the period | ~430 |
+| Knowledge graph at close | ~2,400 nodes · ~21K edges |
+| Projects validated during the period | 14 across 8 programming languages |
+| Background work runs dispatched | 500+ |
 
 ---
 
-## Final State Snapshot
+## Final state at Day 13
 
 | Metric | Value |
 |--------|-------|
-| Brain nodes | 2,427 |
-| Brain edges | 21,460 |
-| Edge/node ratio | 8.8 |
-| Avg degree | 17.8 |
-| Max degree (hub) | 634 |
-| Keywords indexed | 7,252 |
-| Brain events (total) | 42,746 |
-| Brain searches | 18,778 (at 0 tokens each) |
-| Forensic captures | 171 (81 HIGH · 75 MEDIUM · 15 LOW) |
-| Library clusters | 26 |
-| Emergent behaviors documented | 62 |
+| Nodes | ~2,400 |
+| Edges | ~21,000 |
+| Edge/node ratio | ~8.8 |
+| Average degree | ~17.8 |
+| Largest hub | 634 connections |
+| Indexed keywords | ~7,200 |
+| Telemetry events captured | ~42,700 |
+| Retrieval calls at zero token cost | ~18,700 |
+| Error→solution pairs captured | 171 |
+| Library clusters curated | 26 |
 
-![Brain Explorer — 2,411 nodes, 21,409 edges, GPU-rendered constellation](assets/brain-explorer-2411-nodes.png)
+![Knowledge constellation at the close of Day 13](assets/brain-explorer-2411-nodes.png)
 
 ---
 
-## Knowledge Distribution (Day 13)
+## Knowledge distribution at Day 13
 
-| Category | Nodes | % | What it contains |
-|----------|-------|---|------------------|
-| Library | 1,392 | 57% | 26 open-source libraries across C, C++, Go, Python, JS, PHP, Rust, Java |
-| Errors | 402 | 17% | Error→Solution pairs from the system's own failures |
-| Investigations | 311 | 13% | Worker-driven deep analysis with GUID-indexed traceability |
-| Projects | 158 | 7% | Architecture maps, hotspots, conventions for 14 real projects |
+| Category | Nodes | Share | What it contains |
+|----------|-------|-------|------------------|
+| Library | 1,392 | 57% | 26 open-source libraries across C, C++, Go, Python, JavaScript, PHP, Rust, Java |
+| Errors | 402 | 17% | Error→solution pairs extracted from the system's own failures |
+| Investigations | 311 | 13% | Deep-analysis outputs with traceability |
+| Projects | 158 | 7% | Architecture maps, hotspots, and conventions for 14 real projects |
 | Design | 116 | 5% | Architectural decisions, hypotheses, experimental results |
 | Other | 48 | 2% | Patterns, directives, identity, conventions |
 
-![Knowledge distribution across brain categories](assets/fig-knowledge-distribution.png)
+![Knowledge distribution across categories](assets/fig-knowledge-distribution.png)
 
 ---
 
-## Day 1 — March 8: Birth (0 → 102 nodes)
+## Day 1 — March 8: Birth (0 → ~100 nodes)
 
-Shield starts with its own architecture. 32 nodes, 68 edges. Two visible clusters: design/philosophy and architecture documentation, connected but structurally distinct.
+The system starts with its own architecture. Thirty-two nodes, sixty-eight edges, two visible clusters: design/philosophy and architecture documentation — connected but structurally distinct.
 
-![Day 1 — First brain graph, 32 nodes](assets/brain-day1-32-nodes.png)
+![Day 1 — first graph, thirty-two nodes](assets/brain-day1-32-nodes.png)
 
-The first project onboarded is Shield itself. Within hours, three more projects enter: DocsConverter (Python), PGX Docs Studio (FastAPI), and PlatanoGamesAcademy (WordPress/PHP). Each addition visibly changes the graph's shape.
+The first project onboarded is the system itself. Within hours, three more projects enter, spanning Python, FastAPI, and WordPress/PHP. Each addition visibly changes the graph's shape.
 
-The most striking event of Day 1: between 9:28 PM and 9:48 PM, the brain jumps from 73 to 95 nodes as the keeper runs its first autonomous scan of PlatanoGamesAcademy. 22 nodes in 20 minutes, zero human input. This is the first sign that autonomous scanning generates knowledge faster than manual analysis.
+The most striking event of Day 1: between 9:28 PM and 9:48 PM, the graph jumps from 73 to 95 nodes as a background scan runs over a previously-unseen project. Twenty-two nodes in twenty minutes, zero human input. The first sign that autonomous scanning generates knowledge faster than manual analysis.
 
-Day 1 ends with BEI at 72. The Brain Efficiency Index is Shield's first composite health metric — four dimensions combined into a 0-100 score. It will not survive Day 10.
+Day 1 closes with a composite efficiency metric at 72 out of 100. The metric is an early health indicator — four dimensions combined into a single score. It will not survive Day 10.
 
-![Day 1 end — BEI 72, 102 nodes, 5 projects](assets/brain-day1-bei-72.png)
-
-**Day 1 numbers:**
-
-| Metric | Value |
-|--------|-------|
-| Start nodes | 32 |
-| End nodes | 102 |
-| Edges | 478 |
-| Projects added | 5 |
-| BEI | 72 |
-| Human node creation | 0 |
+![Day 1 — composite efficiency metric at 72, ~100 nodes, 5 projects — historical composite metric, since retired](assets/brain-day1-bei-72.png)
 
 ---
 
-## Days 2–3 — March 9–10: First C++ Projects (102 → 396 nodes)
+## Days 2–3 — March 9–10: First C++ Projects (~100 → ~400 nodes)
 
-PluginPGX enters — the first Unreal Engine C++ plugin. Then FrameworksPGX: 28 C++ plugins, 991 files, 8 years of accumulated code. The brain now spans Python, PHP, JavaScript, and C++ simultaneously.
+The first Unreal Engine C++ plugin enters. Then a family of 28 C++ plugins — nine-hundred-plus files, years of accumulated code. The graph now spans Python, PHP, JavaScript, and C++ simultaneously.
 
-The Library Learner pipeline activates for the first time. Abstract concepts begin appearing as nodes: `spatial-partitioning`, `command-pattern`, `finite-state-machine`. The brain is no longer just recording project architectures — it is learning transferable patterns.
+Library ingestion activates for the first time. Abstract concepts begin appearing as nodes: spatial-partitioning, command-pattern, finite-state-machine. The system is no longer just recording project architectures — it is learning transferable patterns.
 
-The worker count grows to 30+ orchestrated in parallel. Codex and DeepSeek handle audit and code analysis. Each worker card shows role, provider, duration, and output lines.
+Background work grows to 30+ parallel runs. Each run card shows role, provider, duration, and output volume.
 
-![Jarvis startup — multi-provider session](assets/jarvis-startup.png)
-
-**Days 2–3 numbers:**
-
-| Metric | Value |
-|--------|-------|
-| New nodes | ~294 |
-| New projects | 2 (PluginPGX + FrameworksPGX) |
-| Worker peak | 30+ concurrent |
-| First library nodes | ~40 |
-| Languages covered | 4 (Python, PHP, JS, C++) |
+![A session startup with multiple parallel providers](assets/jarvis-startup.png)
 
 ---
 
 ## Days 4–5 — March 11–12: Epistemic Immune System
 
-The system's first self-diagnostic crisis. Workers were producing findings, but how do you know a finding is real and not a hallucination? The forensic investigation architecture is designed: every bug fixed by a worker becomes a brain node with problem, solution, file path, and severity. Error-driven learning becomes a first-class pipeline.
+The first self-diagnostic crisis. Background workers were producing findings, but how do you know a finding is real and not a hallucination? A forensic pipeline is designed: every bug fixed becomes a knowledge node with problem, solution, file path, and severity. Error-driven learning becomes a first-class pathway.
 
-Local Qwen workers are tested for audit quality. Results: **71% false positive rate** (5 of 7 findings hallucinated). Local models are reclassified to translation and batch classification only. Codex and DeepSeek handle all audits from this point forward.
+Local models are tested for audit quality. Result: a 71% false-positive rate on code audit (five of seven findings hallucinated). Local models are reclassified to translation and batch classification only; higher-capability providers handle all audits from this point forward.
 
-The Investigation Cluster is designed: a dedicated brain region for worker-driven deep analysis results, cross-indexed by GUID, separate from project and library knowledge.
+A dedicated subregion is designed for worker-driven deep-analysis outputs, cross-indexed for traceability and kept separate from project and library knowledge.
 
-**63 workers launched in a single session. 44 bugs fixed.**
+**Sixty-three parallel work runs in one session. Forty-four bugs fixed.**
 
-![Workers — autonomous operation](assets/daemon-console-31-workers.png)
-
----
-
-## Day 6 — March 13: The Force-Graph Wall (~700 nodes)
-
-At approximately 700 nodes, the CPU-based visualization hits its practical limit. The graph renders, but interaction is sluggish. Labels are unreadable. Hover tooltips lag by seconds.
-
-This is not a failure — it is a measurement. The force-graph served well from Day 1. The transition to GPU-accelerated rendering (Cosmograph) is scheduled.
-
-![Day 6 — Brain at ~700 nodes, force-graph at its limit](assets/brain-day6-700-nodes.png)
-
-Library cluster filtering becomes the main navigation tool. Each of the 26 library clusters can be isolated. The learner pipeline has produced enough nodes that library knowledge now dominates the graph.
-
-The Library Learner reaches v0.4: DeepSeek API integrated as a fifth cloud backend. Seven models now vote on every concept. Only consensus-validated knowledge enters the brain.
-
-![Learner — 7-model consensus pipeline](assets/learner-7-model-consensus.png)
-
-**Day 6 numbers:**
-
-| Metric | Value |
-|--------|-------|
-| Brain nodes | ~700 |
-| Library clusters running | 18 |
-| Models in consensus | 7 |
-| Visualization: force-graph | At limit |
+![Autonomous background work at scale](assets/daemon-console-31-workers.png)
 
 ---
 
-## Day 7 — March 14: Investigation Cluster Born (+471 nodes in one day)
+## Day 6 — March 13: The visualization wall (~700 nodes)
+
+At approximately seven hundred nodes, the CPU-based force-graph hits its practical limit. The graph renders, but interaction is sluggish. Labels are unreadable. Hover tooltips lag.
+
+This is a measurement, not a failure. The force-graph served well from Day 1; the transition to GPU-accelerated rendering is scheduled.
+
+![Day 6 — force-graph at its practical limit](assets/brain-day6-700-nodes.png)
+
+Cluster filtering becomes the main navigation mode. Library knowledge now dominates the graph: multi-model validation produces enough consensus-filtered nodes that the library regions outweigh project regions.
+
+---
+
+## Day 7 — March 14: Investigation cluster born (+470 nodes in one day)
 
 The largest single-day growth. Three things happen simultaneously:
 
-1. Library Learner batch runs across multiple libraries — 7-model consensus at scale
-2. The Investigation Cluster is built: 138 curated error→investigation nodes from worker output history
-3. The Forensic daemon begins operating autonomously, extracting error-solution pairs from every worker completion
+1. Library ingestion runs at scale across multiple targets — multi-model validation dispatches many chunks in parallel.
+2. A new subregion is built from historical investigation output, converting 138 prior worker outputs into structured, cross-referenced nodes.
+3. A background process begins autonomously extracting error/solution pairs from every completed work run.
 
-The result: **821 → ~1,026 nodes in one day**. The graph develops a new structural feature — a white/gray region on the right. This is the Investigation Cluster. Its nodes have no project color because they represent cross-cutting error patterns, not project-specific knowledge.
+The graph grows by roughly 470 nodes in a day. A new structural feature appears on the right side: nodes with no project color, because they represent cross-cutting error patterns rather than project-specific knowledge.
 
-![Day 7 — Investigation Cluster visible, 866 nodes](assets/brain-day7-investigation-cluster.png)
+![Day 7 — new cross-cutting cluster visible, ~866 nodes](assets/brain-day7-investigation-cluster.png)
 
-**The three-brain structure becomes visible for the first time:**
-- Left mass: Project knowledge (colored by project)
-- Center: Design and architecture (bridges between clusters)
-- Right blob: Investigation cluster (error-driven, cross-cutting)
+A three-region structure becomes visible for the first time: a large project mass on the left, design and architecture bridges in the middle, and an error-driven cross-cutting cluster on the right.
 
-The `investigation_lookup.py` tool is built: TF-IDF semantic lookup over investigation nodes, zero tokens per query. Test result: "cooking recipes" → 0 hits. "session monitor shutdown race condition" → 5 exact hits with file:line. Knowledge is now addressable.
+A semantic-lookup tool is built over the investigation subregion, at zero token cost per query. Test result: an unrelated query ("cooking recipes") returns zero hits; a plausible technical query returns five exact matches with file:line references. Knowledge is now addressable.
 
-**Epistemic tests E-001 to E-004c run:** Testing whether the system admits "I don't know" when the brain has no evidence. Key finding: the same model (Claude Sonnet) passes the test in CLI (stops in 1-3 calls) and fails in raw API (loops 8-22+ calls). Epistemic honesty is a nurture property, not a model property. H-002 confirmed with code evidence.
-
-**Day 7 numbers:**
-
-| Metric | Value |
-|--------|-------|
-| Nodes added | +471 |
-| Investigation nodes | 138 |
-| Worker outputs processed | ~141K lines |
-| Forensic markers extracted | 60 |
-| Epistemic tests | 6 (E-001 to E-004c) |
+During the same day, an epistemic test is run: does the system admit "I don't know" when its index has no evidence? The same base model, in one host environment, stops in one to three calls; in a different host environment, the same model loops twenty-two or more calls before giving up. Epistemic honesty is a property of the environment around the model, not of the model alone.
 
 ---
 
-## Days 8–9 — March 15–16: Autonomous Cure
+## Days 8–9 — March 15–16: Autonomous maintenance
 
-Keeper runs its first fully autonomous quality cycle. The process:
-1. Health scan: identify broken links, contradictions, orphaned nodes
-2. Cluster bridging: connect disconnected subgraphs to the main connected component
-3. Edge validation: remove spurious edges (Flask→C++ connection rejected)
-4. Metrics refresh: recompute confidence scores
+The background maintenance process runs its first fully autonomous quality cycle: health scan, cluster bridging, edge validation, metrics refresh.
 
-Result: **0 orphan nodes** (was 13). **0 dangling edges**. **0 contradictions unresolved.**
+Result: zero orphan nodes (was thirteen); zero dangling edges; zero unresolved contradictions.
 
-The orphan bridge rule is discovered empirically: connecting orphans to each other creates isolated mini-clusters. Each orphan must bridge to at least one node in the main connected component. The keeper now enforces this automatically.
+The orphan-bridge rule is discovered empirically — connecting orphans only to other orphans creates isolated mini-clusters. Each orphan must bridge to at least one node in the main connected component. The maintenance process now enforces this automatically.
 
-![Keeper — autonomous maintenance phases](assets/keeper-autonomous.png)
+![Autonomous maintenance cycles](assets/keeper-autonomous.png)
 
-The Jarvis API REPL is built: streaming output, rich markdown rendering, multi-provider routing (Anthropic/DeepSeek/OpenAI), toolbar with live status. The system can now operate through a terminal REPL as an alternative to Claude Code CLI.
+Commits per day peak around forty-five during this window.
 
-**Commits per day at peak: ~45.**
-
-![Commits per day across 13 days](assets/fig-commits-per-day.png)
+![Commits per day across the first thirteen days](assets/fig-commits-per-day.png)
 
 ---
 
-## Day 10 — March 17: BEI Dies, Real Metrics Live
+## Day 10 — March 17: Retirement of the composite metric
 
-After 8 calibration rounds over 10 days, BEI is deprecated.
+After eight calibration rounds over ten days, the composite efficiency metric is deprecated.
 
-**The three documented failures:**
+Three documented failures:
 
-1. **Self-contamination**: The dashboard displaying BEI generated 90% of the events used to compute BEI. The measurement instrument contaminated the measurement. 2,452 raw graph load events reduced to 139 clean samples after filtering dashboard polling.
+- **Self-contamination.** The dashboard displaying the score generated roughly ninety percent of the events used to compute the score. The measurement instrument was contaminating the measurement. Twenty-four hundred raw events reduced to about one hundred thirty clean samples after filtering observer traffic.
+- **Saturation.** One of the four dimensions always scored at the maximum, because it measured an operation that always succeeded. A metric that never changes carries no information.
+- **Undiagnosable composite.** When the score dropped, it could not tell you which dimension failed. You had to decompose anyway, making the composite redundant.
 
-2. **Saturation**: The "Passive" dimension always scored 100 because it measured node loading at startup — which always succeeded. A metric that never changes carries no information.
+The composite is replaced by a set of decomposed metrics — one per subsystem — each independently actionable. The full calibration history is preserved as part of the measurement narrative; it is a case study in how measuring a system changes the system.
 
-3. **Undiagnosable composite**: When BEI dropped from 72 to 57, the score couldn't tell you which dimension failed. You needed to decompose it anyway, making the composite redundant.
-
-BEI is replaced by decomposed subsystem metrics:
-
-| Subsystem | Metric | Example value |
-|-----------|--------|---------------|
-| Jarvis | Brain activations per session | 512 |
-| Keeper | Maintenance runs | 67 |
-| Learn | Library nodes produced | 913 |
-| Forensic | Error markers curated | 60 |
-| Search | Hit rate | 98% |
-| Leverage | Token savings ratio | 96% |
-| Library | Coverage across clusters | 50.1% |
-
-Each metric is independently actionable. The full BEI calibration history (8 rounds, all documented with evidence) is preserved.
-
-![Session Efficiency Panel — decomposed metrics replacing BEI](assets/session-efficiency-panel.png)
+![Decomposed subsystem panel replacing the composite](assets/session-efficiency-panel.png)
 
 ---
 
-## Day 11 — March 18: GPU Visualization + Dashboard v2
+## Day 11 — March 18: GPU visualization + dashboard redesign
 
-### Brain Explorer
+A GPU-accelerated constellation viewer replaces the CPU force-graph. Twenty-four hundred nodes and twenty-one thousand edges render in real time at sixty frames per second. The visualization that struggled at seven hundred nodes now handles roughly three times that without frame drops.
 
-Cosmograph replaces the CPU force-graph. 2,411 nodes and 21,409 edges render as a real-time constellation at 60fps on GPU. The visualization that struggled at 700 nodes now handles 3x that without frame drops.
+Features: interactive search with live highlight, filterable histograms (degree, confidence, date), a timeline with growth-animation playback, detail panels on selection, relation-type filtering.
 
-Features: interactive search with real-time highlight, crossfilter histograms (degree, confidence, date), timeline with growth animation playback, detail panels on selection, relation type filtering.
+![GPU-rendered constellation at ~2,400 nodes](assets/brain-explorer-2411-nodes.png)
 
-![Brain Explorer — 2,411 nodes, GPU constellation](assets/brain-explorer-2411-nodes.png)
+The dashboard is redesigned in parallel. The old composite widget is gone; each subsystem has its own panel with independent metrics. Left-sidebar navigation, card-based layout, real-time status feeds.
 
-### Dashboard v2
+![Dashboard after redesign](assets/dashboard-v2-2411-nodes.png)
 
-Complete redesign: left sidebar navigation, card-based layout, real-time status feeds. The composite BEI widget is gone. Each subsystem has its own panel with independent metrics.
+Three phases are visible in the growth curve at this point:
 
-![Dashboard v2 — 2,411 nodes, sidebar navigation](assets/dashboard-v2-2411-nodes.png)
+- **Bootstrap (Days 1–5).** Project onboarding drives growth at roughly fifty nodes per day.
+- **Acceleration (Days 6–7).** Library ingestion and the cross-cutting cluster produce a peak around four hundred per day.
+- **Sustained (Days 8–11).** All autonomous processes running at roughly three hundred per day.
 
-### Growth curve (11 days of brain data)
-
-![Brain growth over 11 days — S-curve](assets/fig-brain-growth.png)
-
-Three phases visible in the curve:
-- **Bootstrap (Days 1–5)**: Project onboarding drives growth. ~50 nodes/day.
-- **Acceleration (Days 6–7)**: Library Learner + Investigation Cluster activate. ~400 nodes/day peak.
-- **Sustained (Days 8–11)**: All autonomous systems running. ~300 nodes/day average.
+![Growth curve across the first thirteen days](assets/fig-brain-growth.png)
 
 ---
 
-## Library Clusters (26 libraries, 1,392 nodes)
+## Library inventory at Day 13 (26 clusters, ~1,400 nodes)
 
-Each library was processed by the 7-model consensus pipeline. A concept requires agreement across models to become a brain node. A single model's hallucination cannot create a node.
+Each library was processed by a multi-model validation stage before entering the knowledge graph. A concept requires agreement across independent models to become a node; a single model's output cannot create one.
 
 | Cluster | Language | Nodes | Domain |
 |---------|----------|-------|--------|
-| 14-raylib | C | 107 | Game development, graphics |
-| 17-nlohmann-json | C++ | 105 | JSON parsing |
-| 12-php-parser | PHP | 84 | AST parsing |
-| 04-black | Python | 82 | Code formatting |
-| 02-typer | Python | 80 | CLI frameworks |
-| 16-entt | C++ | 68 | Entity Component System |
-| 03-rich | Python | 64 | Terminal rendering |
-| 08-hono | TypeScript | 62 | Web framework |
-| 25-gson | Java | 61 | JSON serialization |
-| 09-svelte | JavaScript | 54 | UI framework |
-| 20-bat | Rust | 51 | File viewer |
-| 19-ripgrep | Rust | 50 | Search tool |
-| 05-flask | Python | 48 | Web framework |
-| 11-slim | PHP | 48 | Micro-framework |
-| 06-express | JavaScript | 47 | Web framework |
-| 22-cobra | Go | 43 | CLI framework |
-| 24-fzf | Go | 40 | Fuzzy finder |
-| 15-imgui | C++ | 39 | Immediate-mode GUI |
-| 18-spdlog | C++ | 39 | Logging |
-| 13-grav | PHP | 38 | CMS |
-| 07-zod | TypeScript | 37 | Schema validation |
-| 10-koa | JavaScript | 37 | Web framework |
-| 21-fd | Rust | 31 | File finder |
+| raylib | C | 107 | Game development, graphics |
+| nlohmann-json | C++ | 105 | JSON parsing |
+| php-parser | PHP | 84 | AST parsing |
+| black | Python | 82 | Code formatting |
+| typer | Python | 80 | CLI frameworks |
+| entt | C++ | 68 | Entity component system |
+| rich | Python | 64 | Terminal rendering |
+| hono | TypeScript | 62 | Web framework |
+| gson | Java | 61 | JSON serialization |
+| svelte | JavaScript | 54 | UI framework |
+| bat | Rust | 51 | File viewer |
+| ripgrep | Rust | 50 | Search tool |
+| flask | Python | 48 | Web framework |
+| slim | PHP | 48 | Micro-framework |
+| express | JavaScript | 47 | Web framework |
+| cobra | Go | 43 | CLI framework |
+| fzf | Go | 40 | Fuzzy finder |
+| imgui | C++ | 39 | Immediate-mode GUI |
+| spdlog | C++ | 39 | Logging |
+| grav | PHP | 38 | CMS |
+| zod | TypeScript | 37 | Schema validation |
+| koa | JavaScript | 37 | Web framework |
+| fd | Rust | 31 | File finder |
 | gamedev-patterns | Multi | 30 | Design patterns |
-| 23-fiber | Go | 27 | Web framework |
-| nurture | Multi | 20 | AI behavioral patterns |
+| fiber | Go | 27 | Web framework |
+| nurture-patterns | Multi | 20 | Behavioral patterns |
 
-![Library clusters — distribution by size](assets/fig-library-clusters.png)
-
----
-
-## Projects Validated (14 projects)
-
-| Project | Stack | Workers | Quality |
-|---------|-------|---------|---------|
-| Shield | Python | 80+ | 9/10 |
-| DocsConverter | Python | 12 | 8/10 |
-| PGX Docs Studio | Python / FastAPI | 15 | 9/10 |
-| PlatanoGamesAcademy | WordPress / PHP | 20 | 9/10 |
-| PGX App | Python / Qt | 8 | pending |
-| PluginPGX | C++ / UE5.4 | 11 | 9/10 |
-| Frameworks PGX | C++ / UE5.4 (28 plugins) | 25 | 9/10 |
-| Shield CLI v1 | Go / bubbletea | in progress | — |
-| + 6 library analysis runs | Multi | 200+ | — |
+![Library clusters by size](assets/fig-library-clusters.png)
 
 ---
 
-## Worker Activity
+## Projects validated during the period (14)
 
-500+ workers launched across 13 days. Three tiers: subscription CLIs (Codex, Gemini, Copilot — zero marginal cost), API-based (DeepSeek, OpenAI — pay-per-use), and local (Qwen — zero cost, classification only).
-
-![Worker timeline — launches per day](assets/fig-worker-timeline.png)
-
-Worker routing priority (derived from quality measurements):
-1. Codex (OpenAI CLI, 400K context)
-2. Gemini (Google CLI, 1M context)
-3. Copilot (GitHub CLI)
-4. DeepSeek API
-5. OpenAI API
-6. Ollama (local, classification only)
+| Project | Stack | Background runs | Quality score |
+|---------|-------|-----------------|---------------|
+| System under development | Python | 80+ | 9/10 |
+| Documentation tool | Python | 12 | 8/10 |
+| Docs studio | Python / FastAPI | 15 | 9/10 |
+| Learning academy | WordPress / PHP | 20 | 9/10 |
+| Desktop application | Python / Qt | 8 | pending |
+| UE5 plugin | C++ / Unreal 5.4 | 11 | 9/10 |
+| UE5 plugin suite (28 plugins) | C++ / Unreal 5.4 | 25 | 9/10 |
+| CLI prototype | Go | in progress | — |
+| + library analyses | Multi | 200+ | — |
 
 ---
 
-## Forensic Captures (171 total)
+## Background work
 
-Every bug fixed during development was captured to the forensic index: problem, solution, file, line, severity, confidence, domain tags. The index is queryable at zero token cost — a lookup replaces a fresh investigation.
+Five hundred-plus background runs across the thirteen-day window. Three tiers in terms of cost structure: subscription CLIs (zero marginal cost), API-based providers (pay-per-use), and local models (zero cost, narrow scope).
 
-![Forensic captures by severity](assets/fig-forensic-severity.png)
+![Work dispatches over time](assets/fig-worker-timeline.png)
 
-| Severity | Count | % |
-|----------|-------|---|
+Routing prioritizes subscription capacity first, falls back to API providers for capability gaps, and uses local models only for classification and translation. The priority ordering is tuned from measured audit quality, not set in advance.
+
+---
+
+## Error→solution capture (171 entries at Day 13)
+
+Every bug fixed during development was captured to a searchable index with problem, solution, file, line, severity, confidence, and domain tags. A subsequent query replaces a fresh investigation.
+
+![Captured errors by severity](assets/fig-forensic-severity.png)
+
+| Severity | Count | Share |
+|----------|-------|-------|
 | HIGH | 81 | 47% |
 | MEDIUM | 75 | 44% |
 | LOW | 15 | 9% |
 
-Error-driven learning: the system's own failures become its training data. Each forensic capture feeds the brain. Recidivism — fixing the same bug twice — is detectable and measurable.
-
-![Error-driven learning cycle](assets/fig-error-driven-learning.png)
+The system's own failures become its training data, indexed alongside its positive knowledge.
 
 ---
 
-## Brain Events (42,746 total)
+## Telemetry (~42,700 events)
 
-![Brain events by type](assets/fig-brain-events-by-type.png)
+The largest event class by volume: retrieval calls against the local index (~18,700). Each call is at zero token cost and sub-50ms latency. The index behaves as a query cache that becomes more valuable as it grows.
 
-The single largest event type: **search (18,778 events)**. Every search executes against a local index — zero tokens consumed, sub-50ms latency. The brain acts as a query cache that grows more valuable as it grows larger.
-
-![Zero-token search — search events vs. token cost](assets/fig-search-zero-tokens.png)
-
-Across 13 days of active development, brain searches saved an estimated 2.2M tokens that would otherwise have required API calls. The index had 7,252 keywords at Day 13.
+Across the first thirteen days, local retrieval saved an estimated 2.2 million tokens that would otherwise have required remote calls.
 
 ---
 
-## Keeper Activity
+## Autonomous maintenance activity
 
-The Keeper is an autonomous daemon that runs maintenance cycles without human intervention: health scans, orphan bridging, contradiction detection, edge validation, metrics refresh.
+A maintenance process runs quality cycles without human intervention: health scans, orphan bridging, contradiction detection, edge validation, metrics refresh.
 
-![Keeper — autonomous cycles per day](assets/fig-keeper-activity.png)
-
-67 maintenance runs across the development period. The keeper reached its operational form on Day 8 when it ran a full cure cycle (13 orphans bridged, 0 contradictions unresolved) without any human direction.
+Sixty-seven maintenance runs during the window. The process reached its operational form on Day 8, when it ran a full cycle (thirteen orphans bridged, no unresolved contradictions) without direction.
 
 ---
 
-## Cost Distribution
+## Cost distribution
 
-![Cost pyramid — token distribution by model tier](assets/fig-cost-pyramid.png)
-
-The cost structure inverted from what most AI systems produce:
-
-| Tier | % of compute | Role |
-|------|-------------|------|
-| Python local tools | ~0% | Brain queries, index lookups, tool execution |
-| Subscription CLIs (Codex, Gemini, Copilot) | ~0% marginal | Audit, code review |
+| Layer | Share of compute | Role |
+|------|-----------------|------|
+| Local tooling (Python) | ~0% | Index lookups, local operations |
+| Subscription CLIs | ~0% marginal | Audit, code review |
 | Cache hits | ~90% savings | Repeated context |
-| Expensive model (Opus/Sonnet judgment) | 0.3% | Decision, consolidation |
+| Higher-capability model | ~0.3% | Decision, consolidation |
 
-The architecture is designed so that exploration — the expensive, parallelizable part — is handled by zero-marginal-cost tools. Judgment — the cheap, sequential part — is handled by the expensive model. Token costs scale with decisions made, not with data processed.
-
----
-
-## Key Discoveries Across 13 Days
-
-| Day | Discovery | Evidence |
-|-----|-----------|----------|
-| 1 | Autonomous scanning generates knowledge faster than manual analysis | 22 nodes in 20 minutes, zero human input |
-| 2 | Local LLMs hallucinate at 71% rate for code audit | 5/7 false positives from Qwen workers |
-| 4 | BEI self-contamination: observer effect in metrics | Dashboard generated 90% of BEI events |
-| 5 | Worker context starvation: 1.4% relevant context reaching workers | Brain sync raised to ~40% coverage |
-| 6 | Force-graph visualization hard wall at ~700 nodes | Interaction latency >3s, labels unreadable |
-| 7 | Epistemic honesty is nurture, not model property | Same model: CLI stops in 1-3 calls, API loops 22+ |
-| 8 | Orphan bridging to other orphans creates isolated mini-clusters | Keeper auto-detects, enforces main component bridge |
-| 9 | Composite metrics hide the signal they claim to expose | BEI deprecated, replaced by decomposed subsystem metrics |
-| 10 | ExitPlanMode causes -93% brain usage dropout | Second dropout vector after context compaction |
-| 11 | GPU-accelerated graph handles 3x the nodes that broke CPU rendering | Cosmograph: 2,411 nodes at 60fps |
+Exploration (the expensive, parallelizable part) runs at zero marginal cost; judgment (the cheap, sequential part) runs on the paid model. Token cost scales with decisions made, not with data processed.
 
 ---
 
-## Relationship Types
+## Key discoveries across the first 13 days
 
-| Relation | Count | Meaning |
-|----------|-------|---------|
-| related_to | 14,987 | Structural connectivity backbone |
-| investigated | 5,989 | Worker investigation produced this connection |
-| informs | 305 | Knowledge from A influences decisions about B |
-| ramified_from | 153 | B was derived or branched from A |
-| extends | 12 | B builds upon A |
-| solves | 6 | A solves the problem described in B |
-| uses | 4 | A uses B as a dependency |
-| depends_on | 3 | A cannot function without B |
-| purpose_of | 1 | A exists to serve B |
+| Day | Discovery | Evidence type |
+|-----|-----------|---------------|
+| 1 | Autonomous scanning produces knowledge faster than manual analysis | Twenty-two nodes in twenty minutes, zero human input |
+| 2 | Local LLMs hallucinate at a 71% rate for code audit | Five of seven false positives in measured audit output |
+| 4 | Measurement instruments can contaminate their own measurements | Observer traffic accounted for ~90% of events used to compute the composite |
+| 5 | Work dispatched without adequate context underperforms regardless of provider | Coverage raised after diagnosing context starvation |
+| 6 | CPU force-graph visualization hits a practical wall around seven hundred nodes | Interaction latency exceeded three seconds; labels unreadable |
+| 7 | Epistemic honesty is a property of the environment, not of the model | Same model stops quickly in one host environment and loops in another |
+| 8 | Orphan-to-orphan bridging produces isolated mini-clusters instead of integrating them | Rule detected and automated |
+| 9 | Composite metrics hide the signal they claim to expose | Composite retired in favor of decomposed per-subsystem metrics |
+| 10 | Host runtime mode transitions can drop accumulated behavioral directives | Observed behavioral dropout at specific state transitions |
+| 11 | GPU visualization scales roughly three times further than CPU without rework | Real-time sixty-frames-per-second rendering at ~2,400 nodes |
+
+---
+
+## Continuation
+
+Operation continued past Day 13. Later results — including larger-scale validation, an ablation study, and an order-of-magnitude expansion of the knowledge graph — are summarized in **[Results](Results)** and **[Observed Behaviors](Observed-Behaviors)**.
 
 ---
 
