@@ -61,9 +61,9 @@ The first project onboarded is the system itself. Within hours, three more proje
 
 The most striking event of Day 1: between 9:28 PM and 9:48 PM, the graph jumps from 73 to 95 nodes as a background scan runs over a previously-unseen project. Twenty-two nodes in twenty minutes, zero human input. The first sign that autonomous scanning generates knowledge faster than manual analysis.
 
-Day 1 closes with a composite efficiency metric at 72 out of 100. The metric is an early health indicator — four dimensions combined into a single score. It will not survive Day 10.
+Day 1 closes with the **Brain Efficiency Index (BEI)** at 72 out of 100. BEI is the first health metric — four dimensions combined into a single score. It will not survive Day 10.
 
-![Day 1 — composite efficiency metric at 72, ~100 nodes, 5 projects — historical composite metric, since retired](assets/brain-day1-bei-72.png)
+![Day 1 end — BEI at 72, ~100 nodes, 5 projects. Historical snapshot; BEI has since been retired and the current measurement approach has evolved materially.](assets/brain-day1-bei-72.png)
 
 ---
 
@@ -127,7 +127,7 @@ During the same day, an epistemic test is run: does the system admit "I don't kn
 
 ## Days 8–9 — March 15–16: Autonomous maintenance
 
-The background maintenance process runs its first fully autonomous quality cycle: health scan, cluster bridging, edge validation, metrics refresh.
+The maintenance daemon of that period — an early version since substantially evolved — runs its first fully autonomous quality cycle: health scan, cluster bridging, edge validation, metrics refresh.
 
 Result: zero orphan nodes (was thirteen); zero dangling edges; zero unresolved contradictions.
 
@@ -141,9 +141,9 @@ Commits per day peak around forty-five during this window.
 
 ---
 
-## Day 10 — March 17: Retirement of the composite metric
+## Day 10 — March 17: Retirement of BEI
 
-After eight calibration rounds over ten days, the composite efficiency metric is deprecated.
+After eight calibration rounds over ten days, the **Brain Efficiency Index (BEI)** is deprecated.
 
 Three documented failures:
 
@@ -151,9 +151,9 @@ Three documented failures:
 - **Saturation.** One of the four dimensions always scored at the maximum, because it measured an operation that always succeeded. A metric that never changes carries no information.
 - **Undiagnosable composite.** When the score dropped, it could not tell you which dimension failed. You had to decompose anyway, making the composite redundant.
 
-The composite is replaced by a set of decomposed metrics — one per subsystem — each independently actionable. The full calibration history is preserved as part of the measurement narrative; it is a case study in how measuring a system changes the system.
+BEI is replaced by a set of decomposed metrics — one per subsystem — each independently actionable. The full calibration history is preserved as part of the measurement narrative; it is a case study in how measuring a system changes the system. The current measurement approach has evolved further since; details are in the research paper.
 
-![Decomposed subsystem panel replacing the composite](assets/session-efficiency-panel.png)
+![Decomposed subsystem panel that replaced BEI — historical snapshot; measurement has evolved further since.](assets/session-efficiency-panel.png)
 
 ---
 
@@ -181,7 +181,7 @@ Three phases are visible in the growth curve at this point:
 
 ## Library inventory at Day 13 (26 clusters, ~1,400 nodes)
 
-Each library was processed by a multi-model validation stage before entering the knowledge graph. A concept requires agreement across independent models to become a node; a single model's output cannot create one.
+Each library was processed by a **multi-model consensus pipeline** before entering the knowledge graph — at its peak, seven independent models voting per concept, with single-model outputs unable to create a node. This ingestion approach has since been superseded; its details are part of the historical record and are reserved for the paper. The resulting clusters, listed below, remain in the knowledge graph as historical artifacts.
 
 | Cluster | Language | Nodes | Domain |
 |---------|----------|-------|--------|

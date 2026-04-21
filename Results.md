@@ -175,7 +175,7 @@ Early in the project we tracked the **Brain Efficiency Index (BEI)** — a compo
 
 ![BEI v3 dashboard — since retired](assets/bei-3.0-dashboard.png)
 
-BEI was replaced by decomposed, per-subsystem metrics, each independently actionable. The general lesson: composite metrics on agent behavior are prone to self-contamination in ways that decomposed metrics are not. The metric itself is gone; the case study remains part of the paper.
+BEI was replaced by decomposed, per-subsystem metrics, each independently actionable. The general lesson: composite metrics on agent behavior are prone to self-contamination in ways that decomposed metrics are not. The metric itself is gone; the current measurement approach has evolved materially and is documented in the research paper. The BEI case study remains part of the paper as an account of what not to do.
 
 ---
 
