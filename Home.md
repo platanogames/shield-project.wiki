@@ -15,7 +15,7 @@ The answer, measured over six weeks of continuous operation across dozens of pro
 | | Start | 24 days later | 45 days later |
 |-|------:|-------------:|-------------:|
 | Knowledge nodes | 32 | 571,907 | 6.2 M |
-| Projects onboarded | 1 | 93 | 110+ |
+| Projects onboarded | 1 | 93 | 60+ (consolidated) |
 | Programming languages | 1 | 13 | 14 |
 | Error→solution captures | 0 | 1,218 | 3,850+ |
 | Sessions traced | 0 | 368 | 620+ |
@@ -44,6 +44,19 @@ A reader with only this repository should walk away with an accurate sense of sc
 ## Current status
 
 Continuous operation. Latest consolidated figures are in **[Results](Results)**. Public-facing paper and patent filings will be linked here on publication.
+
+---
+
+## Legacy snapshots (Day 11, 2026-03-18)
+
+Earlier versions of several wiki pages are preserved as historical record. The current system has evolved materially since these pages were written; they are left in place so that the project's development can be followed as it happened rather than as a single polished snapshot.
+
+- **[Emergent-Behaviors](Emergent-Behaviors)** — Day-11 catalog of 62 emergent behaviors. Superseded by the abstracted narrative in **[Observed-Behaviors](Observed-Behaviors)**.
+- **[Library-Learning-Pipeline](Library-Learning-Pipeline)** — Day-11 documentation of a multi-model-consensus ingestion pipeline since retired. The current learning methodology is reserved for the research paper.
+- **[Measurement-Evolution](Measurement-Evolution)** — Day-11 account of how the Brain Efficiency Index (BEI) was built and retired over eight calibration rounds. Further measurement evolution since is reserved for the paper.
+- **[Scaling-Validation-Benchmark](Scaling-Validation-Benchmark)** — Day-11 scaling methodology and 30-project benchmark design. The current validation surface is considerably larger; consolidated results are on the **[Results](Results)** page.
+
+Each legacy page carries a banner at the top clarifying its historical status.
 
 ---
 

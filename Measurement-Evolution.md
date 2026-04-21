@@ -3,7 +3,14 @@ title: "From BEI to Efficiency Trends: Shield's Measurement Evolution"
 type: wiki
 tags: [measurement, bei, metrics, calibration, observer-effect, history]
 created: 2026-03-18
-status: current
+status: historical
+---
+
+> ⚠️ **Historical snapshot — 2026-03-18 (Day 11 of continuous operation).**
+> This page documents the BEI retirement and its immediate replacement. The current measurement approach has evolved further since and is reserved for the research paper.
+> For current state, see: [Home](Home) · [Research-Log](Research-Log) · [Results](Results) · [Observed-Behaviors](Observed-Behaviors) · [Gallery](Gallery).
+> This page is preserved as historical record.
+
 ---
 
 # From BEI to Efficiency Trends: Shield's Measurement Evolution

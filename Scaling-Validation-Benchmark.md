@@ -1,6 +1,13 @@
+> ⚠️ **Historical snapshot — 2026-03-18 (Day 11 of continuous operation).**
+> This page documents the scaling-validation methodology at a specific point. The current validation surface is considerably larger (60+ projects, ~6.2M nodes) and is summarized in the consolidated Results page.
+> For current state, see: [Home](Home) · [Research-Log](Research-Log) · [Results](Results) · [Observed-Behaviors](Observed-Behaviors) · [Gallery](Gallery).
+> This page is preserved as historical record.
+
+---
+
 # Scaling Validation and Benchmark
 
-**Status**: Active — evidence collected, 30-project benchmark in progress
+**Status**: Historical — preserved as Day-11 snapshot
 **Last updated**: 2026-03-18
 
 This page documents the empirical validation methodology, scaling results, and benchmark design for Shield's persistent knowledge architecture. All claims cite primary evidence sources. Section 8 (Honest Limitations) describes what has and has not yet been formally tested.

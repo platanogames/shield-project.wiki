@@ -1,3 +1,10 @@
+> ⚠️ **Historical snapshot — 2026-03-18 (Day 11 of continuous operation).**
+> This page documents an ingestion pipeline that has since been retired. The current learning methodology has evolved materially and is reserved for the research paper.
+> For current state, see: [Home](Home) · [Research-Log](Research-Log) · [Results](Results) · [Observed-Behaviors](Observed-Behaviors) · [Gallery](Gallery).
+> This page is preserved as historical record.
+
+---
+
 # Library Learning Pipeline
 
 Shield learns from two distinct sources. The first is experience: working on

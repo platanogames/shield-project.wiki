@@ -1,3 +1,10 @@
+> ⚠️ **Historical snapshot — 2026-03-18 (Day 11 of continuous operation).**
+> The current system has evolved materially since this documentation.
+> For current state, see: [Home](Home) · [Research-Log](Research-Log) · [Results](Results) · [Observed-Behaviors](Observed-Behaviors) · [Gallery](Gallery).
+> This page is preserved as historical record.
+
+---
+
 # Shield — Emergent Behaviors Catalog
 
 **Last updated**: 2026-03-18
